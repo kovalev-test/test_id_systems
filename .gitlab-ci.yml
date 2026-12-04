@@ -1,0 +1,96 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_REF_PROTECTED == "true"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+stages: [quality, test, report]
+
+default:
+  image: python:3.11-bookworm
+  interruptible: true
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  HEADLESS: "1"
+  ALLURE_VERSION: "2.32.0"
+
+quality:
+  stage: quality
+  script:
+    - python -m pip install -r requirements-dev.txt
+    - python -m ruff check .
+    - python -m mypy
+
+smoke:
+  stage: test
+  script:
+    - python -m pip install -r requirements-dev.txt
+    - python -m pytest -m smoke -n 2 --clean-alluredir
+  artifacts:
+    when: always
+    access: developer
+    reports:
+      junit: artifacts/junit.xml
+    paths:
+      - artifacts/allure-results/
+      - artifacts/screenshots/
+
+regression:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_REF_PROTECTED == "true"'
+  resource_group: inn-live-stand
+  interruptible: false
+  timeout: 1h
+  variables:
+    CHROME_BINARY: /usr/bin/chromium
+    CHROMEDRIVER: /usr/bin/chromedriver
+    CHROME_NO_SANDBOX: "1"
+  script:
+    - python ci/check_stand.py
+    - apt-get update && apt-get install -y --no-install-recommends chromium chromium-driver
+    - python -m pip install -r requirements.txt
+    - python -m pytest --live -m 'api or ui or e2e' --clean-alluredir --alluredir artifacts/regression-results --junitxml artifacts/regression.xml
+  artifacts:
+    when: always
+    access: developer
+    reports:
+      junit: artifacts/regression.xml
+    paths:
+      - artifacts/regression-results/
+      - artifacts/created-documents/
+      - artifacts/screenshots/
+
+allure:
+  stage: report
+  resource_group: "allure-$CI_PIPELINE_SOURCE-$CI_COMMIT_REF_SLUG"
+  when: always
+  needs:
+    - job: smoke
+      artifacts: true
+    - job: regression
+      artifacts: true
+      optional: true
+  cache:
+    key: "allure-$CI_PIPELINE_SOURCE-$CI_COMMIT_REF_SLUG"
+    paths:
+      - artifacts/allure-history/
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends default-jre-headless curl
+    - curl --fail --silent --show-error --location "https://github.com/allure-framework/allure2/releases/download/$ALLURE_VERSION/allure-$ALLURE_VERSION.tgz" -o /tmp/allure.tgz
+    - tar -xzf /tmp/allure.tgz -C /tmp
+    - mkdir -p artifacts/allure-results
+    - if test -d artifacts/allure-history; then cp -r artifacts/allure-history artifacts/allure-results/history; fi
+    - set -- artifacts/allure-results
+    - if test -d artifacts/regression-results; then set -- "$@" artifacts/regression-results; fi
+    - /tmp/allure-$ALLURE_VERSION/bin/allure generate "$@" --clean -o artifacts/allure-report
+    - python ci/flaky_candidates.py artifacts/allure-report/history/history.json artifacts/flaky-candidates.md
+    - mkdir -p artifacts/allure-history
+    - cp -r artifacts/allure-report/history/. artifacts/allure-history/
+  artifacts:
+    when: always
+    access: developer
+    paths:
+      - artifacts/allure-report/
+      - artifacts/flaky-candidates.md

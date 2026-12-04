@@ -1,0 +1,1019 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Published by JAX-WS RI (http://jax-ws.java.net). RI's version is Metro/2.4.3 (UNKNOWN_BRANCH-false; 2026-10-07T16:50:39+0300) JAXWS-RI/2.3.2 JAXWS-API/2.3.2 JAXB-RI/2.3.2 JAXB-API/2.3.2 git-revision#unknown.--><!--edited with XMLSpy v2013 (http://www.altova.com) by  ()--><schema targetNamespace="http://www.id-sys.ru/schemas/idbank/customer/2015/0.01/" elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.id-sys.ru/schemas/idbank/customer/2015/0.01/" xmlns:id="http://www.id-sys.ru/schemas/idbank/common/2012/0.01/">
+  <import namespace="http://www.id-sys.ru/schemas/idbank/common/2012/0.01/" schemaLocation="idbank_1.xsd"/>
+  <include schemaLocation="idbank_5.xsd"/>
+  <complexType name="LookupCustomersRq">
+    <annotation>
+      <documentation>Запрос сведений о клиентах</documentation>
+    </annotation>
+    <complexContent>
+      <extension base="id:Message">
+        <sequence>
+          <element name="DataFilter">
+            <annotation>
+              <documentation>Фильтр запрашиваемых сведений. Контейнер</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element name="FilterItem" maxOccurs="unbounded">
+                  <annotation>
+                    <documentation>Тип запрашиваемых сведений</documentation>
+                  </annotation>
+                  <simpleType>
+                    <restriction base="tns:CustomerDataType"/>
+                  </simpleType>
+                </element>
+              </sequence>
+            </complexType>
+          </element>
+          <choice>
+            <element name="Customers">
+              <annotation>
+                <documentation>Сведения о запрашиваемых клиентах. Контейнер</documentation>
+              </annotation>
+              <complexType>
+                <sequence>
+                  <element name="Customer" type="tns:Customer" maxOccurs="unbounded">
+                    <annotation>
+                      <documentation>Сведения о запрашиваемом клиенте</documentation>
+                    </annotation>
+                  </element>
+                </sequence>
+              </complexType>
+            </element>
+            <element name="taskID" type="string">
+              <annotation>
+                <documentation>Идентификатор задачи</documentation>
+              </annotation>
+            </element>
+          </choice>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="LookupCustomersRs">
+    <annotation>
+      <documentation>Ответ на запрос сведений о клиентах</documentation>
+    </annotation>
+    <complexContent>
+      <extension base="id:Message">
+        <sequence>
+          <element name="CustomersData" minOccurs="0">
+            <annotation>
+              <documentation>Сведения о клиентах. Контейнер</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element name="CustomerData" maxOccurs="unbounded">
+                  <annotation>
+                    <documentation>Сведения о клиенте</documentation>
+                  </annotation>
+                  <complexType>
+                    <complexContent>
+                      <extension base="id:ObjectStatus">
+                        <sequence>
+                          <element name="BankruptcyLookupResults" minOccurs="0">
+                            <annotation>
+                              <documentation>Результаты поиска сведений о банкротстве</documentation>
+                            </annotation>
+                            <complexType>
+                              <complexContent>
+                                <extension base="id:ObjectStatus">
+                                  <sequence>
+                                    <element name="BankruptcyData" type="tns:BankruptcyData" minOccurs="0" maxOccurs="unbounded">
+                                      <annotation>
+                                        <documentation>Запись реестра должников</documentation>
+                                      </annotation>
+                                    </element>
+                                  </sequence>
+                                </extension>
+                              </complexContent>
+                            </complexType>
+                          </element>
+                          <element name="SNILSCheckResults" type="id:ObjectStatus" minOccurs="0">
+                            <annotation>
+                              <documentation>Результаты проверки действительности СНИЛС</documentation>
+                            </annotation>
+                          </element>
+                          <element name="INNMatchResults" minOccurs="0">
+                            <annotation>
+                              <documentation>Результаты проверки ИНН ФЛ</documentation>
+                            </annotation>
+                            <complexType>
+                              <complexContent>
+                                <extension base="id:ObjectStatus">
+                                  <sequence>
+                                    <element name="Message" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Сообщение  о соответствии</documentation>
+                                      </annotation>
+                                    </element>
+                                  </sequence>
+                                </extension>
+                              </complexContent>
+                            </complexType>
+                          </element>
+                          <element name="OMSMatchResults" minOccurs="0">
+                            <annotation>
+                              <documentation>Результаты проверки сертификата ОМС</documentation>
+                            </annotation>
+                            <complexType>
+                              <complexContent>
+                                <extension base="id:ObjectStatus">
+                                  <sequence>
+                                    <element name="Message" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Сообщение о соответствии</documentation>
+                                      </annotation>
+                                    </element>
+                                  </sequence>
+                                </extension>
+                              </complexContent>
+                            </complexType>
+                          </element>
+                          <element name="AccountData" minOccurs="0" maxOccurs="unbounded">
+                            <annotation>
+                              <documentation>Сведения об учетной записи</documentation>
+                            </annotation>
+                            <complexType>
+                              <complexContent>
+                                <extension base="id:ObjectStatus">
+                                  <sequence minOccurs="0">
+                                    <element name="esiaId" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Идентификатор учетной записи</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="status" type="string">
+                                      <annotation>
+                                        <documentation>Статус учетной записи</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="Matches">
+                                      <annotation>
+                                        <documentation>Перечень наименований входящих параметров, по которым была найдена учетная запись. Контейнер</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="Match" type="string" minOccurs="0" maxOccurs="unbounded">
+                                            <annotation>
+                                              <documentation>Входящий параметр, по которому была найдена учетная запись</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="RegistrationDate" type="date">
+                                      <annotation>
+                                        <documentation>Дата регистрации учетной записи</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="TypeOfConfirmation" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Тип подтверждения учетной записи</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="BiomStu" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Наличие биометрической информации ("Y"/"N")</documentation>
+                                      </annotation>
+                                    </element>
+                                  </sequence>
+                                </extension>
+                              </complexContent>
+                            </complexType>
+                          </element>
+                          <element name="RestrictionCheckResult" minOccurs="0">
+                            <annotation>
+                              <documentation>Cведения о приостановлении операций по счетам налогоплательщика</documentation>
+                            </annotation>
+                            <complexType>
+                              <complexContent>
+                                <extension base="id:ObjectStatus">
+                                  <sequence minOccurs="0">
+                                    <element name="INN" type="string">
+                                      <annotation>
+                                        <documentation>ИНН ЮЛ/ИНН ФЛ/КИО</documentation>
+                                      </annotation>
+                                    </element>
+                                    <choice>
+                                      <element name="NameOfOrganization" type="string" minOccurs="0">
+                                        <annotation>
+                                          <documentation>Наименование организации налогоплательщика</documentation>
+                                        </annotation>
+                                      </element>
+                                      <element name="FIO" type="id:FioType" minOccurs="0">
+                                        <annotation>
+                                          <documentation>ФИО</documentation>
+                                        </annotation>
+                                      </element>
+                                    </choice>
+                                    <element name="Restriction" minOccurs="0" maxOccurs="unbounded">
+                                      <annotation>
+                                        <documentation>Сведения о действующих решениях о приостановлении</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="DateAccBloc" type="date">
+                                            <annotation>
+                                              <documentation>Дата начала действия приостановления операций по счетам</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="Number" type="string">
+                                            <annotation>
+                                              <documentation>Номер решения о приостановлении</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="Date" type="date">
+                                            <annotation>
+                                              <documentation>Дата решения о приостановлении</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="CodeAuth" type="string">
+                                            <annotation>
+                                              <documentation>Код Основания</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="Balance" type="string">
+                                            <annotation>
+                                              <documentation>Отрицательное Сальдо</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="CodeNO" type="string">
+                                            <annotation>
+                                              <documentation>Код налогового органа</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="BIK" type="string">
+                                            <annotation>
+                                              <documentation>БИК банка, в который направлено решение</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DateOfReceiveInFederalDB" type="dateTime">
+                                            <annotation>
+                                              <documentation>Дата и время поступления информации в федеральную БД</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="ID" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Идентификатор запроса в IDБанк</documentation>
+                                      </annotation>
+                                    </element>
+                                  </sequence>
+                                </extension>
+                              </complexContent>
+                            </complexType>
+                          </element>
+                          <element name="INNbyFIO" minOccurs="0">
+                            <annotation>
+                              <documentation>Результаты получения ИНН по ФИО и дате рождения</documentation>
+                            </annotation>
+                            <complexType>
+                              <complexContent>
+                                <extension base="id:ObjectStatus">
+                                  <choice>
+                                    <element name="INN" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>ИНН</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="Message" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Информационное сообщение</documentation>
+                                      </annotation>
+                                    </element>
+                                  </choice>
+                                </extension>
+                              </complexContent>
+                            </complexType>
+                          </element>
+                          <element name="RMSPLookupResult" minOccurs="0">
+                            <annotation>
+                              <documentation>Cведения реестра малого и среднего предпринимательства</documentation>
+                            </annotation>
+                            <complexType>
+                              <complexContent>
+                                <extension base="id:ObjectStatus">
+                                  <choice>
+                                    <element name="RMSPData" type="base64Binary" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Запись сведений из реестра МСП</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="Message" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Информационное сообщение</documentation>
+                                      </annotation>
+                                    </element>
+                                  </choice>
+                                </extension>
+                              </complexContent>
+                            </complexType>
+                          </element>
+                          <element name="EGRZAGSResult" minOccurs="0">
+                            <annotation>
+                              <documentation>Cведения из ЕГР ЗАГС</documentation>
+                            </annotation>
+                            <complexType>
+                              <complexContent>
+                                <extension base="id:ObjectStatus">
+                                  <sequence minOccurs="0">
+                                    <element name="EGRSection" minOccurs="0">
+                                      <simpleType>
+                                        <restriction base="string"/>
+                                      </simpleType>
+                                    </element>
+                                    <element name="ActNumber" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Номер записи акта о смерти</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="ActDate" type="date" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата составления записи акта о смерти</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="ActNumberCert" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Номер актовой записи, указанный в свидетельстве о смерти</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="VersionNumber" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Номер версии записи</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="VersionDate" type="date" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата версии записи</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="NameChange_S" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Код состояния и статуса записи акта о перемене имени по справочнику СОСТАГС</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="ORGZAGS" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Сведения об органе ЗАГС, которым произведена государственная регистрация акта гражданского состояния</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="ZAGSName" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Полное наименование органа ЗАГС, которым произведена государственная регистрация АГС</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="ZAGSCode" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Код органа ЗАГС</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="DeathCertificate" minOccurs="0" maxOccurs="unbounded">
+                                      <annotation>
+                                        <documentation>Сведения о выданном Свидетельстве о смерти</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="DCType" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Тип свидетельства</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DCSeries" type="string">
+                                            <annotation>
+                                              <documentation>Серия свидетельства о смерти</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DCNumber" type="string">
+                                            <annotation>
+                                              <documentation>Номер свидетельства о смерти</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DCDate" type="date" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Дата выдачи свидетельства о смерти</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="SNILS" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>СНИЛС умершего</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="Sex" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Пол</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="Citizenship" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Гражданство</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="FIO" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Фамилия, имя, отчество умершего</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="SNAME" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Фамилия</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="NAME" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Имя</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="PNAME" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Отчество</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="ConfirmingDeathDoc" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Сведения о документе, подтверждающем факт смерти</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="DCType" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Тип свидетельства</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DocCode" type="string">
+                                            <annotation>
+                                              <documentation>Код вида документа, подтверждающего факт смерти</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DocSeriesNumber" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Серия и номер документа</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DocDate" type="date">
+                                            <annotation>
+                                              <documentation>Дата документа</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="BirthPlace" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Место рождения</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="AdressRF" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Признак принадлежности адреса к территории РФ или к территории за пределами РФ</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="BirthPlaceText" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Место рождения (текстом)</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="CountryCode" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Код страны</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="CountryName" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Полное наименование страны</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="RegionCode" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Код региона</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="RegionName" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Наименование субъекта Российской Федерации</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DistrictName" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Наименование района</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="CityName" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Наименование города</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="NPunkt" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Наименование населенного пункта</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="OKTMO" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>ОКТМО</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="BirthDate" type="date" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата рождения</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="BirthdayCalendar" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата рождения по предоставленным документам</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="Day" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>День</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="Month" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Месяц</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="Year" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Год</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="IDCard" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Удостоверение личности</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="CodeDocType" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Код вида документа, удостоверяющего личность</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DocSeries" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Серия документа, удостоверяющего личность</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DocNumber" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Номер документа, удостоверяющего личность</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DocDate" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Дата выдачи документа, удостоверяющего личность</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DocGiverName" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Наименование органа, выдавшего документ, удостоверяющий личность</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DocGiverCode" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Код подразделения органа, выдавшего документ, удостоверяющий личность</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="LastPlace" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Последнее место жительства умершего</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="LastPlaceRF" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Адрес места жительства в Российской Федерации</documentation>
+                                            </annotation>
+                                            <complexType>
+                                              <sequence>
+                                                <element name="AdrText" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Адрес места жительства (Текст)</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="IDnom" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Уникальный идентификационный номер</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="OKTMO" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>ОКТМО</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="INDEX" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>ИНДЕКС</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="RegionCode" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Код региона</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="RegionName" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Наименование субъекта Российской Федерации</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="District" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Район</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="City" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Город</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="NPunkt" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Наименование населенного пункта</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="Street" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Улица</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="House" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Дом</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="Building" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Корпус</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="Appartament" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Квартира</documentation>
+                                                  </annotation>
+                                                </element>
+                                              </sequence>
+                                            </complexType>
+                                          </element>
+                                          <element name="LastPlaceAbroad" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Адрес места жительства за пределами Российской Федерации</documentation>
+                                            </annotation>
+                                            <complexType>
+                                              <sequence>
+                                                <element name="CountryCode" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Код страны</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="AdrText" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Адрес места жительства (Текст)</documentation>
+                                                  </annotation>
+                                                </element>
+                                              </sequence>
+                                            </complexType>
+                                          </element>
+                                          <element name="LastPlaceNonClass" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Не классифицируемый адрес места жительства</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="DeathDate" type="date" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата Смерти</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="DeathTime" type="time" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Время Смерти</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="DeathPlace" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Место Смерти</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="AdressRF" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Признак принадлежности адреса к территории РФ или к территории за пределами РФ</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DeathPlaceText" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Место смерти (текстом)</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="CountryCode" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Код страны</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="CountryName" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Полное наименование страны</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="RegionCode" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Код региона</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="RegionName" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Наименование субъекта Российской Федерации</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DistrictName" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Наименование района</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="CityName" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Наименование города</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="NPunkt" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Наименование населенного пункта</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="OKTMO" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>ОКТМО</documentation>
+                                            </annotation>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="DeathReason" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Причины смерти</documentation>
+                                      </annotation>
+                                      <complexType>
+                                        <sequence>
+                                          <element name="DeathReasonType" type="string" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Тип заболевания или обстоятельства, послужившего причиной смерти</documentation>
+                                            </annotation>
+                                          </element>
+                                          <element name="DeathReasonMKB10" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Сведения о причине смерти в соответствии со справочником МКБ-10</documentation>
+                                            </annotation>
+                                            <complexType>
+                                              <sequence>
+                                                <element name="DeathReasonCode" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Код причины смерти по справочику МКБ-10</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="DeathReasonName" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Наименование причины смерти по справочнику МКБ-10</documentation>
+                                                  </annotation>
+                                                </element>
+                                              </sequence>
+                                            </complexType>
+                                          </element>
+                                          <element name="DeathReasonNonMKB10" minOccurs="0">
+                                            <annotation>
+                                              <documentation>Сведения о причине смерти (не справочные значения)</documentation>
+                                            </annotation>
+                                            <complexType>
+                                              <sequence>
+                                                <element name="DeathReasonCode" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Код причины смерти</documentation>
+                                                  </annotation>
+                                                </element>
+                                                <element name="DeathReasonName" type="string" minOccurs="0">
+                                                  <annotation>
+                                                    <documentation>Наименование причины смерти</documentation>
+                                                  </annotation>
+                                                </element>
+                                              </sequence>
+                                            </complexType>
+                                          </element>
+                                        </sequence>
+                                      </complexType>
+                                    </element>
+                                    <element name="EGRZAGSFullAnswer" type="base64Binary" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Сведения из ЕГР ЗАГС в формате ведомства</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="StatusResult" type="string">
+                                      <annotation>
+                                        <documentation>Результат обработки</documentation>
+                                      </annotation>
+                                    </element>
+                                  </sequence>
+                                </extension>
+                              </complexContent>
+                            </complexType>
+                          </element>
+                          <element name="LegalRepresentative" minOccurs="0">
+                            <annotation>
+                              <documentation>Сведения о представителе</documentation>
+                            </annotation>
+                            <complexType>
+                              <complexContent>
+                                <extension base="id:ObjectStatus">
+                                  <sequence>
+                                    <element name="lastname" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Фамилия представителя</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="firstname" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Имя представителя</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="middlename" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Отчество представителя</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="snils" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>СНИЛС представителя</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="birthdate" type="date" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата рождения представителя</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="powerstartdate" type="date" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата начала действия полномочий</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="powerstopdate" type="date" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата окончания действия полномочий</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="registrationdatetime" type="dateTime" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата и время регистрации</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="legalreprtypecode" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Код типа законного представителя</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="legalreprtypename" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Наименование типа законного представителя</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="statuspersonlocationregistrycode" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Код статуса нахождения в реестре</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="statuspersonlocationregistryname" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Наименование статуса нахождения в реестре</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="isrepresentativelegalentitysign" type="boolean" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Признак юридического лица представителя</documentation>
+                                      </annotation>
+                                    </element>
+                                  </sequence>
+                                </extension>
+                              </complexContent>
+                            </complexType>
+                          </element>
+                          <element name="IncapacitatedPerson" minOccurs="0">
+                            <annotation>
+                              <documentation>Сведения о недееспособном или ограниченно дееспособном лице</documentation>
+                            </annotation>
+                            <complexType>
+                              <complexContent>
+                                <extension base="id:ObjectStatus">
+                                  <sequence>
+                                    <element name="lastname" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Фамилия</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="firstname" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Имяя</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="middlename" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Отчество</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="snils" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>СНИЛС</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="birthdate" type="date" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата рождения</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="includedate" type="date" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата включения в реестр</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="excludedate" type="date" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Дата исключения из реестра</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="statuspersonlocationregistrycode" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Код статуса нахождения лица в реестре</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="statuspersonlocationregistryname" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Наименование статуса нахождения лица в реестре</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="cancellationreasoncode" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Код причины отмены отнесения к записи</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="cancellationreasonname" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Наименование причины отмены отнесения к записи</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="typesregisterscode" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Код вида реестра</documentation>
+                                      </annotation>
+                                    </element>
+                                    <element name="typesregistersname" type="string" minOccurs="0">
+                                      <annotation>
+                                        <documentation>Наименование вида реестра</documentation>
+                                      </annotation>
+                                    </element>
+                                  </sequence>
+                                </extension>
+                              </complexContent>
+                            </complexType>
+                          </element>
+                          <element name="BLOB" type="base64Binary" minOccurs="0" maxOccurs="unbounded"/>
+                        </sequence>
+                      </extension>
+                    </complexContent>
+                  </complexType>
+                </element>
+              </sequence>
+            </complexType>
+          </element>
+          <element name="Errors" type="id:Errors" minOccurs="0">
+            <annotation>
+              <documentation>Ошибки. Контейнер</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+</schema>

@@ -1,0 +1,4292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Published by JAX-WS RI (http://jax-ws.java.net). RI's version is Metro/2.4.3 (UNKNOWN_BRANCH-false; 2026-10-07T16:50:39+0300) JAXWS-RI/2.3.2 JAXWS-API/2.3.2 JAXB-RI/2.3.2 JAXB-API/2.3.2 git-revision#unknown.--><!--edited with XMLSpy v2019 rel. 3 sp1 (x64) (http://www.altova.com) by IT00021 (Fund The Center of innovations and information technologies)--><xsd:schema targetNamespace="http://fciit.ru/eisn/ruzdi/types/2.3" elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://fciit.ru/eisn/ruzdi/types/2.3">
+  <!--================================================================-->
+  <!--XSD схема для реестра уведомлений о залогах движимого имущества-->
+  <!---->
+  <!--Версия 2.3.31 pub-->
+  <!--Для полей ниже изменена размерность:
+		- AddressRFType/Locality(String1-255Type);
+		- AddressRFType/House (String1-50Type);
+		- AddressRFType/Building (String1-50Type)
+		- AddressRFType/Street (String1-255Type)-->
+  <!--================================ общие простые типы-->
+  <xsd:simpleType name="guidType">
+    <xsd:annotation>
+      <xsd:documentation>Глобальный идентификатор. http://tools.ietf.org/html/rfc4122</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="mrpGidType">
+    <xsd:annotation>
+      <xsd:documentation>Глобальный идентификатор МЧД</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="DateType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Дата в формате ГГГГ-ММ-ДД (2100-01-01 - 1900-01-01)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:date">
+      <xsd:minInclusive value="1900-01-01"/>
+      <xsd:maxInclusive value="2100-01-01"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="DateTimeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Дата и время в формате ГГГГ-ММ-ДДTЧЧ:ММ:СС (2100-01-01T00:00:00 - 1900-01-01T00:00:00)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:dateTime">
+      <xsd:maxInclusive value="2100-01-01T00:00:00"/>
+      <xsd:minInclusive value="1900-01-01T00:00:00"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="EmailType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Адрес электронной почты</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:normalizedString">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="60"/>
+      <xsd:pattern value="\c+@\c+\.\c+"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="MoneyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Денежные суммы</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:decimal">
+      <xsd:totalDigits value="15"/>
+      <xsd:fractionDigits value="2"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="String1-8Type">
+    <xsd:annotation>
+      <xsd:documentation>Тип Строка длиной от 1 до 8 символов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="8"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="String1-12Type">
+    <xsd:annotation>
+      <xsd:documentation>Тип Строка длиной от 1 до 12 символов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="12"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="String1-20Type">
+    <xsd:annotation>
+      <xsd:documentation>Тип Строка длиной от 1 до 20 символов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="20"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="String1-25Type">
+    <xsd:annotation>
+      <xsd:documentation>Тип Строка длиной от 1 до 25 символов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="25"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="String1-50Type">
+    <xsd:annotation>
+      <xsd:documentation>Тип Строка длиной от 1 до 50 символов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="50"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="String1-60Type">
+    <xsd:annotation>
+      <xsd:documentation>Тип Строка длиной от 1 до 60 символов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="60"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="String1-255Type">
+    <xsd:annotation>
+      <xsd:documentation>Тип Строка длиной от 1 до 255 символов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="255"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="String1-1000Type">
+    <xsd:annotation>
+      <xsd:documentation>Тип Строка длиной от 1 до 1000 символов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="1000"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="String1-4000Type">
+    <xsd:annotation>
+      <xsd:documentation>Тип Строка длиной от 1 до 4000 символов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="4000"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="String8Type">
+    <xsd:annotation>
+      <xsd:documentation>Тип Строка длиной 8 символов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="8"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="NotificationTypeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Вид уведомления (1 - возникновение, 2 - изменение, 3- прекращение, 4 - возникновение по облигациям, 5 - изменение по облигациям, 6- прекращение по облигациям, 7 - возникновение при ДУЗ, 8 - изменение при ДУЗ, 8 - прекращение при ДУЗ)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="1">
+        <xsd:annotation>
+          <xsd:documentation>о возникновении залога</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="2">
+        <xsd:annotation>
+          <xsd:documentation>об изменении залога</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="3">
+        <xsd:annotation>
+          <xsd:documentation>об исключении сведений</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="4">
+        <xsd:annotation>
+          <xsd:documentation>о возникновении залога по облигациям</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="5">
+        <xsd:annotation>
+          <xsd:documentation>об изменении залога по облигациям</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="6">
+        <xsd:annotation>
+          <xsd:documentation>об исключении сведений по облигациям</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="7">
+        <xsd:annotation>
+          <xsd:documentation>о возникновении залога при наличии договора управления залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="8">
+        <xsd:annotation>
+          <xsd:documentation>об изменении залога при наличии договора управления залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="9">
+        <xsd:annotation>
+          <xsd:documentation>об исключении сведений при наличии договора управления залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="10">
+        <xsd:annotation>
+          <xsd:documentation>об исключении сведений на основании судебного акта</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="ApplicantRoleType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Роль заявителя для уведомлений с имуществом (1 - залогодатель, 2 - залогодержатель)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="1">
+        <xsd:annotation>
+          <xsd:documentation>заявителем является залогодатель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="2">
+        <xsd:annotation>
+          <xsd:documentation>заявителем является залогодержатель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="PMCApplicantRoleType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Роль заявителя для уведомлений с имуществом при наличии договора управление залогом (1 - залогодатель, 2 - залогодержатель, 3 - управляющий залогом, 5 - кредитный управляющий)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="1">
+        <xsd:annotation>
+          <xsd:documentation>заявителем является залогодатель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="2">
+        <xsd:annotation>
+          <xsd:documentation>заявителем является залогодержатель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="3">
+        <xsd:annotation>
+          <xsd:documentation>заявителем является управляющий залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="5">
+        <xsd:annotation>
+          <xsd:documentation>заявителем является кредитный управляющий</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="CreationReferenceNumberType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Регистрационный номер уведомления о возникновении залога 2018-123-123456-99X</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="19"/>
+      <xsd:pattern value="[0-9]{4}-[0-9]{3}-[0-9]{6}-[0-9]{3}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="NotificationReferenceNumberType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Регистрационный номер уведомления [+ номер его изменения] 2018-123-123456-99X[/123]</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="19"/>
+      <xsd:maxLength value="23"/>
+      <xsd:pattern value="[0-9]{4}-[0-9]{3}-[0-9]{6}-[0-9]{3}(/[1-9][0-9]{0,2})?"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <!--================================ простые типы для банковских реквизитов-->
+  <xsd:simpleType name="RCBICType">
+    <xsd:annotation>
+      <xsd:documentation>Тип БИК банка 9 цифр</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="9"/>
+      <xsd:pattern value="[0-9]{9}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="AccountNumberType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Номер расчетного и корренспондентского счета 20 цифр</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="20"/>
+      <xsd:pattern value="[0-9]{20}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="AttachmentIdrefType">
+    <xsd:annotation>
+      <xsd:documentation>Тип ссылки на идентификатор прилагаемого документа</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:IDREF">
+      <xsd:maxLength value="50"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <!--================================ общие сложные типы-->
+  <!--================================ типы для описания имущества-->
+  <xsd:simpleType name="VehiclePropertyPINType">
+    <xsd:annotation>
+      <xsd:documentation>Тип PIN транспортного средства (1-255 символов)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="255"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="VehiclePropertyVINType">
+    <xsd:annotation>
+      <xsd:documentation>Тип VIN транспортного средства. Длинна  VIN может быть 17 или 11 символов (для транспортных средств выпущенных до 1981 года). Минимальная длинна объекта =0 (ноль) символов оставлена для обеспечения обратной совместимости с историческими записями в Реестре. Дополнительынй форматно-логический контроль вернёт ошибку для уведомлений с VIN нулевой длинны, содержащих только буквы или только цифры.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="0"/>
+      <xsd:maxLength value="17"/>
+      <xsd:pattern value="[0-9A-HJ-NPR-Z]{17}"/>
+      <xsd:pattern value="[0-9A-Z]{11}"/>
+      <xsd:pattern value="[A-Z]{0}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="OtherPropertyIDType">
+    <xsd:annotation>
+      <xsd:documentation>Тип ID прочего движимого имущества</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="25"/>
+      <xsd:minLength value="1"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="VehiclePropertyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Транспортное средство (контроль обязательности взаимозависимых полей схемой)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:choice>
+        <xsd:sequence>
+          <xsd:element name="VIN" type="VehiclePropertyVINType" minOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>VIN</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="ChassisNumber" type="String1-25Type" minOccurs="0">
+            <xsd:annotation>
+              <xsd:documentation>Номер шасси (рамы) (при наличии)</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="BodyNumber" type="String1-20Type" minOccurs="0">
+            <xsd:annotation>
+              <xsd:documentation>Номер кузова (при наличии)</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+        <xsd:sequence>
+          <xsd:element name="PIN" type="VehiclePropertyPINType">
+            <xsd:annotation>
+              <xsd:documentation>PIN</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="ChassisNumber" type="String1-25Type" minOccurs="0">
+            <xsd:annotation>
+              <xsd:documentation>Номер шасси (рамы) (при наличии)</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="BodyNumber" type="String1-20Type" minOccurs="0">
+            <xsd:annotation>
+              <xsd:documentation>Номер кузова (при наличии)</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+        <xsd:sequence>
+          <xsd:element name="ChassisNumber" type="String1-25Type">
+            <xsd:annotation>
+              <xsd:documentation>Номер шасси (рамы)</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="BodyNumber" type="String1-20Type" minOccurs="0">
+            <xsd:annotation>
+              <xsd:documentation>Номер кузова (при наличии)</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+        <xsd:sequence>
+          <xsd:element name="BodyNumber" type="String1-20Type">
+            <xsd:annotation>
+              <xsd:documentation>Номер кузова</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="ChassisNumber" type="String1-25Type" minOccurs="0">
+            <xsd:annotation>
+              <xsd:documentation>Номер шасси (рамы) (при наличии)</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:choice>
+      <xsd:element name="Description" type="String1-4000Type">
+        <xsd:annotation>
+          <xsd:documentation>Описание транспортного средства</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="OtherPropertyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Иное движимое имущество</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="ID" type="OtherPropertyIDType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Идентификатор (при наличии)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Description" type="String1-4000Type">
+        <xsd:annotation>
+          <xsd:documentation>Описание иного имущества</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="BondObligationPropertyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Облигации с залоговым обеспечением</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="IssueNumber" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Государственный регистрационный номер выпуска облигаций</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="IssueDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата государственной регистрации выпуска облигаций</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Description" type="String1-4000Type">
+        <xsd:annotation>
+          <xsd:documentation>Описание предмета залога</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PersonalPropertyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Движимое имущество, переданное в залог (2 вида - транспортное средство+прочее)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="VehicleProperty" type="VehiclePropertyType">
+        <xsd:annotation>
+          <xsd:documentation>Транспортное средство</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="OtherProperty" type="OtherPropertyType">
+        <xsd:annotation>
+          <xsd:documentation>Иное имущество</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+    <xsd:attribute name="OrderNumber" type="xsd:integer"/>
+  </xsd:complexType>
+  <xsd:complexType name="AllPersonalPropertyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Все виды движимого имущества, переданного в залог(3 вида - ТС, прочее, облигации)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="VehicleProperty" type="VehiclePropertyType">
+        <xsd:annotation>
+          <xsd:documentation>Транспортное средство</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="OtherProperty" type="OtherPropertyType">
+        <xsd:annotation>
+          <xsd:documentation>Иное имущество</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BondObligationProperty" type="BondObligationPropertyType">
+        <xsd:annotation>
+          <xsd:documentation>Облигации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <!--================================ типы для описания адреса-->
+  <xsd:simpleType name="RegionCodeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Код региона по ФИАС</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="2"/>
+      <xsd:pattern value="[0-9]{2}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="CountryCodeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Код страны (из ОБЩЕРОССИЙСКОГО КЛАССИФИКАТОРА СТРАН МИРА)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="3"/>
+      <xsd:pattern value="[0-9]{3}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="AddressRFType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Адрес в РФ (по ФИАС)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="RegionCode" type="RegionCodeType">
+        <xsd:annotation>
+          <xsd:documentation>Код субъекта РФ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Region" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Наименование субъекта РФ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="District" type="String1-60Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Район</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="City" type="String1-60Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Город</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Locality" type="String1-255Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Населенный пункт (село, поселок и т.д.)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Street" type="String1-255Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Улица (проспект, переулок и т.д.)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="House" type="String1-50Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Номер дома (владения)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Building" type="String1-50Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Номер корпуса (строения)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Apartment" type="String1-50Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Номер квартиры (офиса)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AddressPrivatePersonRFType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Адрес в РФ (по ФИАС) с указанием регистрации в атрибуте</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent>
+      <xsd:extension base="AddressRFType">
+        <xsd:attribute name="registration" type="xsd:boolean" use="required"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="AddressForeignOrganizationType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Адрес иностранного юридического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="CountryCode" type="CountryCodeType">
+        <xsd:annotation>
+          <xsd:documentation>Код страны</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Country" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Наименование страны</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="AddressRus" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Адрес буквами русского алфавита</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="AddressLat" type="String1-255Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Адрес буквами латинского алфавита</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AddressPrivatePersonForeignType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Адрес фактического места жительства вне РФ для физического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="CountryCode" type="CountryCodeType">
+        <xsd:annotation>
+          <xsd:documentation>Код страны</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Country" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Наименование страны</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Address" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Адрес</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AddressPrivatePersonType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Адрес физического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="AddressRF" type="AddressPrivatePersonRFType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес в РФ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="AddressForeign" type="AddressPrivatePersonForeignType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес за пределами РФ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <!--================================ типы для описания юридических лиц-->
+  <xsd:simpleType name="OrganizationOGRNType">
+    <xsd:annotation>
+      <xsd:documentation>Тип ОГРН российской организации</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="13"/>
+      <xsd:pattern value="[0-9]{13}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="ForeignOrganizationRNType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Регистрационый номер иностранного юридического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="String1-50Type"/>
+  </xsd:simpleType>
+  <xsd:simpleType name="OrganizationURNType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Регистрационый номер российского или иностранного юридического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="String1-50Type"/>
+  </xsd:simpleType>
+  <xsd:simpleType name="OrganizationNameFullType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Полное наименование юридического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="String1-1000Type"/>
+  </xsd:simpleType>
+  <xsd:simpleType name="OrganizationINNType">
+    <xsd:annotation>
+      <xsd:documentation>Тип ИНН российского юридического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="10"/>
+      <xsd:pattern value="([0-9]{1}[1-9]{1}|[1-9]{1}[0-9]{1})[0-9]{8}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="ForeignOrganizationINNType">
+    <xsd:annotation>
+      <xsd:documentation>Тип ИНН иностранного юридического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="String1-50Type"/>
+  </xsd:simpleType>
+  <xsd:simpleType name="OrganizationUINNType">
+    <xsd:annotation>
+      <xsd:documentation>Тип ИНН российского или иностранного юридического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="String1-50Type"/>
+  </xsd:simpleType>
+  <xsd:complexType name="RussianOrganizationType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание российского юридического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NameFull" type="OrganizationNameFullType">
+        <xsd:annotation>
+          <xsd:documentation>Полное наименование организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="OGRN" type="OrganizationOGRNType">
+        <xsd:annotation>
+          <xsd:documentation>ОГРН организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="INN" type="OrganizationINNType">
+        <xsd:annotation>
+          <xsd:documentation>ИНН организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Address" type="AddressRFType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес (место нахождения) организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Email" type="EmailType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>email организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ForeignOrganizationType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание иностранного юридического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NameFull" type="OrganizationNameFullType">
+        <xsd:annotation>
+          <xsd:documentation>Полное наименование организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NameFullLat" type="OrganizationNameFullType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Полное наименование организации буквами латинского алфавита</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ForeignRegisterName" type="String1-1000Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Наименование реестра для регистрации юридических лиц</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RN" type="ForeignOrganizationRNType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Регистрационный номер организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="INN" type="ForeignOrganizationINNType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ИНН организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Address" type="AddressForeignOrganizationType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес (место нахождения) организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Email" type="EmailType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>email организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание российского или иностранного юридического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="RussianOrganization" type="RussianOrganizationType"/>
+      <xsd:element name="ForeignOrganization" type="ForeignOrganizationType"/>
+    </xsd:choice>
+  </xsd:complexType>
+  <!--================================ типы для описания физических лиц-->
+  <xsd:simpleType name="PrivatePersonINNType">
+    <xsd:annotation>
+      <xsd:documentation>Тип ИНН физического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="12"/>
+      <xsd:pattern value="([0-9]{1}[1-9]{1}|[1-9]{1}[0-9]{1})[0-9]{10}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="PrivatePersonSNILSType">
+    <xsd:annotation>
+      <xsd:documentation>Тип СНИЛС физического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="11"/>
+      <xsd:pattern value="[0-9]{11}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="PrivatePersonDocumentCodeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Код документа, удостоверяющего личность (по справочнику СПДУЛ ФНС России)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="2"/>
+      <xsd:pattern value="[0-9]{2}"/>
+      <xsd:enumeration value="01">
+        <xsd:annotation>
+          <xsd:documentation source="Паспорт гражданина СССР"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="02">
+        <xsd:annotation>
+          <xsd:documentation source="Загранпаспорт гражданина СССР"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="03">
+        <xsd:annotation>
+          <xsd:documentation source="Свидетельство о рождении"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="04">
+        <xsd:annotation>
+          <xsd:documentation source="Удостоверение личности офицера"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="05">
+        <xsd:annotation>
+          <xsd:documentation source="Справка об освобождении из места лишения свободы"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="06">
+        <xsd:annotation>
+          <xsd:documentation source="Паспорт Минморфлота"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="07">
+        <xsd:annotation>
+          <xsd:documentation source="Военный билет"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="08">
+        <xsd:annotation>
+          <xsd:documentation source="Временное удостоверение, выданное взамен военного билета"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="09">
+        <xsd:annotation>
+          <xsd:documentation source="Дипломатический паспорт"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="10">
+        <xsd:annotation>
+          <xsd:documentation source="Паспорт иностранного гражданина"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="11">
+        <xsd:annotation>
+          <xsd:documentation source="Свидетельство о рассмотрении ходатайства о признании лица беженцем на территории Российской Федерации по существу"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="12">
+        <xsd:annotation>
+          <xsd:documentation source="Вид на жительство в Российской Федерации"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="13">
+        <xsd:annotation>
+          <xsd:documentation source="Удостоверение беженца"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="14">
+        <xsd:annotation>
+          <xsd:documentation source="Временное удостоверение личности гражданина Российской Федерации"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="15">
+        <xsd:annotation>
+          <xsd:documentation source="Разрешение на временное проживание в Российской Федерации"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="18">
+        <xsd:annotation>
+          <xsd:documentation source="Свидетельство о предоставлении временного убежища на территории Российской Федерации"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="21">
+        <xsd:annotation>
+          <xsd:documentation source="Паспорт гражданина Российской Федерации"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="22">
+        <xsd:annotation>
+          <xsd:documentation source="Загранпаспорт гражданина Российской Федерации"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="23">
+        <xsd:annotation>
+          <xsd:documentation source="Свидетельство о рождении, выданное уполномоченным органом иностранного государства"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="24">
+        <xsd:annotation>
+          <xsd:documentation source="Удостоверение личности военнослужащего Российской Федерации"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="26">
+        <xsd:annotation>
+          <xsd:documentation source="Паспорт моряка"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="27">
+        <xsd:annotation>
+          <xsd:documentation source="Военный билет офицера запаса"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="60">
+        <xsd:annotation>
+          <xsd:documentation source="Документы, подтверждающие факт регистрации по месту жительства (пребывания)"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="61">
+        <xsd:annotation>
+          <xsd:documentation source="Свидетельство о регистрации по месту жительства"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="62">
+        <xsd:annotation>
+          <xsd:documentation source="Вид на жительство иностранного гражданина"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="63">
+        <xsd:annotation>
+          <xsd:documentation source="Свидетельство о регистрации по месту пребывания"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="81">
+        <xsd:annotation>
+          <xsd:documentation source="Свидетельство о смерти"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="91">
+        <xsd:annotation>
+          <xsd:documentation source="Иные документы"/>
+        </xsd:annotation>
+      </xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="PrivatePersonDocumentType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Документ, удостоверяющий личность</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Code" type="PrivatePersonDocumentCodeType">
+        <xsd:annotation>
+          <xsd:documentation>Код вида документа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Name" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Вид документа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SeriesNumber" type="String1-25Type">
+        <xsd:annotation>
+          <xsd:documentation>Серия и номер документа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PrivatePersonNameType">
+    <xsd:annotation>
+      <xsd:documentation>Тип ФИО по элементам</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Last" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Фамилия</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="First" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Имя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Middle" type="String1-60Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Отчество</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PrivatePersonNameForeignType">
+    <xsd:annotation>
+      <xsd:documentation>Тип ФИО иностранного физического лица по элементам</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Last" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Фамилия</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="First" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Имя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Middle" type="String1-60Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Отчество</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PrivatePersonType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание физического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NameForeign" type="PrivatePersonNameForeignType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ФИО для иностранных граждан</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BirthDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата рождения</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonDocument" type="PrivatePersonDocumentType">
+        <xsd:annotation>
+          <xsd:documentation>Документ, удостоверяющий личность</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonAddress" type="AddressPrivatePersonType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Email" type="EmailType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Адрес электронной почты</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <!--================================ типы для описания индивидуальных предпринимателей-->
+  <xsd:simpleType name="SoleProprietorOGRNType">
+    <xsd:annotation>
+      <xsd:documentation>Тип ОГРН индивидуального предпринимателя</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="15"/>
+      <xsd:pattern value="[0-9]{15}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="SoleProprietorType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание индивидуального предпринимателя</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="OGRNIP" type="SoleProprietorOGRNType">
+        <xsd:annotation>
+          <xsd:documentation>ОГРН индивидуального предпринимателя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="INN" type="PrivatePersonINNType">
+        <xsd:annotation>
+          <xsd:documentation>ИНН физического лица</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NameForeign" type="PrivatePersonNameForeignType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ФИО для иностранных граждан</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BirthDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата рождения</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonDocument" type="PrivatePersonDocumentType">
+        <xsd:annotation>
+          <xsd:documentation>Документ, удостоверяющий личность</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonAddress" type="AddressPrivatePersonType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Email" type="EmailType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Адрес электронной почты</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <!--================================ типы для описания залогодателей/залогодержателей-->
+  <xsd:complexType name="PledgorType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Залогодатель</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="Organization" type="OrganizationType">
+        <xsd:annotation>
+          <xsd:documentation>Юридическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PrivatePerson" type="PrivatePersonType">
+        <xsd:annotation>
+          <xsd:documentation>Физическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="PledgeeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Залогодержатель</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:choice>
+        <xsd:element name="Organization" type="OrganizationType">
+          <xsd:annotation>
+            <xsd:documentation>Юридическое лицо</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="PrivatePerson" type="PrivatePersonType">
+          <xsd:annotation>
+            <xsd:documentation>Физическое лицо</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="PublicationDisclaimer" type="xsd:boolean" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Отказ от публикации информации о залогодержателе в информационно-телекоммуникационной сети «Интернет» в соответствии с частью 5 статьи 103.3 Основ законодательства Российской Федерации о нотариате по основанию, указанному
+в постановлении Правительства Российской Федерации от 25.01.2018 № 65
+«Об установлении ограничений на публикацию информации о залогодержателе движимого имущества в информационно-телекоммуникационной сети «Интернет»</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <!--================================ типы для описания залогодержателя для облигаций-->
+  <xsd:complexType name="BondObligationPledgeeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Залогодержатели для облигаций</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="IssueNumber" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Государственный регистрационный номер выпуска облигаций</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="IssueDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата государственной регистрации выпуска облигаций</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BondHolders" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation>Владельцы облигаций выпуска</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="OtherPersons" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation>Иные лица, указанные в условиях выпуска облигаций</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <!--================================ типы для описания залогодателя и залогодержателя при наличии договора управление залогом (Pledge Management Contract)-->
+  <xsd:complexType name="PMCPledgorType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Залогодатель при наличии договора управление залогом</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="Organization" type="OrganizationType">
+        <xsd:annotation>
+          <xsd:documentation>Юридическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SoleProprietor" type="SoleProprietorType">
+        <xsd:annotation>
+          <xsd:documentation>Индивидуальный предприниматель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="PMCPledgeeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Залогодержатель при наличии договора управление залогом</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:choice>
+        <xsd:element name="Organization" type="OrganizationType">
+          <xsd:annotation>
+            <xsd:documentation>Юридическое лицо</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="SoleProprietor" type="SoleProprietorType">
+          <xsd:annotation>
+            <xsd:documentation>Индивидуальный предприниматель</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="PublicationDisclaimer" type="xsd:boolean" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Отказ от публикации информации о залогодержателе в информационно-телекоммуникационной сети «Интернет» в соответствии с частью 5 статьи 103.3 Основ законодательства Российской Федерации о нотариате по основанию, указанному
+в постановлении Правительства Российской Федерации от 25.01.2018 № 65
+«Об установлении ограничений на публикацию информации о залогодержателе движимого имущества в информационно-телекоммуникационной сети «Интернет»</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PMCPledgeManagerType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Управляющий залогом при наличии договора управление залогом</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="Organization" type="OrganizationType">
+        <xsd:annotation>
+          <xsd:documentation>Юридическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SoleProprietor" type="SoleProprietorType">
+        <xsd:annotation>
+          <xsd:documentation>Индивидуальный предприниматель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <!--================================ типы для Уведомлений о залоге-->
+  <xsd:simpleType name="SendType">
+    <xsd:annotation>
+      <xsd:documentation>Тип подачи уведомления (1- в виде бумажного уведомления,2-в виде электронного уведомления)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="1">
+        <xsd:annotation>
+          <xsd:documentation>в виде бумажного уведомления</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="2">
+        <xsd:annotation>
+          <xsd:documentation>в виде электронного уведомления</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="PledgeContractType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Сведения о договоре залога, иной сделке, на основании которой возникает залог в силу закона</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="String1-4000Type">
+        <xsd:annotation>
+          <xsd:documentation>Наименование договора или иной сделки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Date" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата договора</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Number" type="String1-60Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Номер договора (при наличии)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="TermOfContract" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Срок исполнения основного обязательства (если указывается точная дата, то она должна быть в формате ДД.ММ.ГГГГ)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="SyndicatedLoanContractType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Сведения о договоре синдицированного кредита</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="String1-4000Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Наименование договора синдицированного кредита</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Date" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата договора</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Number" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Номер договора (при наличии)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="TermOfContract" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Срок исполнения основного обязательства (если указывается точная дата, то она должна быть в формате ДД.ММ.ГГГГ)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PledgeManagementContractType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Сведения о договоре управления залогом</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Date" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата договора</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Number" type="String1-60Type" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>Номер договора</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="BondObligationResolutionType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Сведения о решении о выпуске облигаций</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="String1-4000Type">
+        <xsd:annotation>
+          <xsd:documentation>Наименование решения о выпуске</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Date" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата решения о выпуске</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Number" type="String1-60Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Номер решения о выпуске (при наличии)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Base" type="String1-4000Type">
+        <xsd:annotation>
+          <xsd:documentation>Основания для решения о выпуске</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="FileDescType">
+    <xsd:annotation>
+      <xsd:documentation>Описание файла с подписью</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="File" type="AttachmentFileType" maxOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>Атрибуты файла прикладываемого документа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Signature" type="AttachmentFileType" minOccurs="0" maxOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>Атрибуты файла электронной подписи прикладываемого документа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="AttachmentId" type="guidType" minOccurs="1" maxOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>Идентификатор прилагаемого документа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AttachmentFileType">
+    <xsd:annotation>
+      <xsd:documentation>Описание файла документа</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="FileLocation" type="xsd:string" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>Расположение файла.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Md5sum" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>MD5 сумма для прикладываемого файла</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="MachineReadablePowerBaseAuthorityType">
+    <xsd:annotation>
+      <xsd:documentation>Основания полномочий представителя</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="String1-1000Type" minOccurs="0" maxOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>Наименование - для МЧД всегда "Доверенность в машиночитаемом виде"</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="IssueNumber" type="mrpGidType" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>Единый регистрационный номер доверенности</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="IssuerInn" type="String1-12Type" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>ИНН выдавшего доверенность (Доверенность - Доверитель, Доверенность передоверия - лицо, передавшее полномочия).
+Заполняется, если не прикладывается файл доверенности</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="IssueDate" type="DateType" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>Дата совершения(выдачи) доверенности</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="FileDesc" type="FileDescType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Атрибуты файла</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PledgeNotificationAttorneyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание уполномоченного представителя - физического лица</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NameForeign" type="PrivatePersonNameForeignType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ФИО для иностранных граждан</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BirthDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата рождения</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:choice>
+        <xsd:element name="Authority" type="String1-1000Type">
+          <xsd:annotation>
+            <xsd:documentation>Основание полномочий представителя</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="BaseAuthority" type="MachineReadablePowerBaseAuthorityType">
+          <xsd:annotation>
+            <xsd:documentation>Основания полномочий представителя (В случае указания представителем МЧД)</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="PersonDocument" type="PrivatePersonDocumentType">
+        <xsd:annotation>
+          <xsd:documentation>Документ, удостоверяющий личность</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonAddress" type="AddressPrivatePersonType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="BondObligationAttorneyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание уполномоченного представителя - физического лица для облигаций</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NameForeign" type="PrivatePersonNameForeignType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ФИО для иностранных граждан</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BirthDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата рождения</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Authority" type="String1-1000Type">
+        <xsd:annotation>
+          <xsd:documentation>Основание полномочий представителя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonDocument" type="PrivatePersonDocumentType">
+        <xsd:annotation>
+          <xsd:documentation>Документ, удостоверяющий личность</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonAddress" type="AddressPrivatePersonType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Email" type="EmailType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Адрес электронной почты</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationApplicantType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Заявитель - организация</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NameFull" type="OrganizationNameFullType">
+        <xsd:annotation>
+          <xsd:documentation>Полное наименование организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="URN" type="OrganizationURNType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ОГРН/регистрационный номер юридического лица в стране его регистрации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="UINN" type="OrganizationUINNType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Идентификационный номер налогоплательщика (обязателен к заполнению при наличии)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Email" type="EmailType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Адрес электронной почты</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PrivatePersonApplicantType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Заявитель - физическое лицо</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Email" type="EmailType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Адрес электронной почты</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="SoleProprietorApplicantType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Заявитель - ИП</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="OGRNIP" type="SoleProprietorOGRNType">
+        <xsd:annotation>
+          <xsd:documentation>ОГРН индивидуального предпринимателя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="INN" type="PrivatePersonINNType">
+        <xsd:annotation>
+          <xsd:documentation>ИНН физического лица</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Email" type="EmailType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Адрес электронной почты</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PledgeNotificationApplicantType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Заявитель для уведомлений УЗ1, УИ1, УП1</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Role" type="ApplicantRoleType">
+        <xsd:annotation>
+          <xsd:documentation>Какой стороной подается уведомление</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:choice>
+        <xsd:element name="Organization" type="OrganizationApplicantType">
+          <xsd:annotation>
+            <xsd:documentation>Заявитель - организация</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="PrivatePerson" type="PrivatePersonApplicantType">
+          <xsd:annotation>
+            <xsd:documentation>Заявитель - физическое лицо</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="Attorney" type="PledgeNotificationAttorneyType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Информация о представителе заявителя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PMCPledgeNotificationApplicantType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Заявитель при наличии договора управление залогом</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Role" type="PMCApplicantRoleType">
+        <xsd:annotation>
+          <xsd:documentation>Какой стороной подается уведомление</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:choice>
+        <xsd:element name="Organization" type="OrganizationApplicantType">
+          <xsd:annotation>
+            <xsd:documentation>Заявитель - организация</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="SoleProprietor" type="SoleProprietorApplicantType">
+          <xsd:annotation>
+            <xsd:documentation>Заявитель - индивидуальный предприниматель</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="Attorney" type="PledgeNotificationAttorneyType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Информация о представителе заявителя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PMCPledgeNotificationApplicantsType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Заявители при наличии договора управления залогом</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="PMCNotificationApplicant" type="PMCPledgeNotificationApplicantType" maxOccurs="unbounded">
+        <xsd:annotation>
+          <xsd:documentation>Заявитель при наличии договора управления залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PledgeNotificationDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Основные данные уведомления 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="FormUZ1">
+        <xsd:annotation>
+          <xsd:documentation>о возникновении залога</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PersonalProperties">
+              <xsd:annotation>
+                <xsd:documentation>Движимое имущество, переданное в залог</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="PersonalProperty" type="PersonalPropertyType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Имущество</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="Pledgors">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Залогодателе(ях)</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Pledgor" type="PledgorType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Залогодатель</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="Pledgee">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Залогодержателе(ях)</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Pledgee" type="PledgeeType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Залогодержатель</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="PledgeContract" type="PledgeContractType" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о договоре залога, иной сделке, на основании которой возникает залог в силу закона</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="NotificationApplicant" type="PledgeNotificationApplicantType">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Заявителе</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FormUI1">
+        <xsd:annotation>
+          <xsd:documentation>об изменении залога</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CreationReferenceNumber" type="CreationReferenceNumberType">
+              <xsd:annotation>
+                <xsd:documentation>Регистрационный номер уведомления о возникновении залога</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="PersonalProperties" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Движимое имущество, переданное в залог</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="PersonalProperty" type="PersonalPropertyType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Имущество</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="Pledgors" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Залогодателе(ях)</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Pledgor" type="PledgorType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Залогодатель</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="Pledgee" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Залогодержателе(ях)</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Pledgee" type="PledgeeType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Залогодержатель</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="PledgeContract" type="PledgeContractType" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о договоре залога, иной сделке, на основании которой возникает залог в силу закона</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="NotificationApplicant" type="PledgeNotificationApplicantType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Заявителе</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FormUP1">
+        <xsd:annotation>
+          <xsd:documentation>об исключении сведений о залоге</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CreationReferenceNumber" type="CreationReferenceNumberType">
+              <xsd:annotation>
+                <xsd:documentation>Регистрационный номер уведомления о возникновении залога</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="NotificationApplicant" type="PledgeNotificationApplicantType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Заявителе</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FormUZ2">
+        <xsd:annotation>
+          <xsd:documentation>о возникновении залога (облигации)</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="BondObligationProperties" minOccurs="1">
+              <xsd:annotation>
+                <xsd:documentation>Предметы залога по облигациям с залоговым обеспечением</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="BondObligationProperty" type="BondObligationPropertyType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Предмет залога по облигациям с залоговым обеспечением</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="BondObligationPledgor" type="OrganizationType">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Залогодателе (Эмитенте)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="BondObligationPledgee" type="BondObligationPledgeeType" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Залогодержателе</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="BondObligationResolution" type="BondObligationResolutionType">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о решении о выпуске облигаций</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="BondObligationAttorney" type="BondObligationAttorneyType">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о заявителе, уполномоченном представителе Залогодателя (Эмитента)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FormUI2">
+        <xsd:annotation>
+          <xsd:documentation>об изменении залога (облигации)</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CreationReferenceNumber" type="CreationReferenceNumberType">
+              <xsd:annotation>
+                <xsd:documentation>Регистрационный номер уведомления о возникновении залога</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="BondObligationProperties" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Предметы залога по облигациям с залоговым обеспечением</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="BondObligationProperty" type="BondObligationPropertyType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Предмет залога по облигациям с залоговым обеспечением</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="BondObligationPledgor" type="OrganizationType" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Залогодателе (Эмитенте)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="BondObligationPledgee" type="BondObligationPledgeeType" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Залогодержателе(ях)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="BondObligationResolution" type="BondObligationResolutionType" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о решении о выпуске облигаций</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="BondObligationAttorney" type="BondObligationAttorneyType">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о заявителе, уполномоченном представителе Залогодателя (Эмитента)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FormUP2">
+        <xsd:annotation>
+          <xsd:documentation>об исключении сведений о залоге  (облигации)</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CreationReferenceNumber" type="CreationReferenceNumberType">
+              <xsd:annotation>
+                <xsd:documentation>Регистрационный номер уведомления о возникновении залога</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="BondObligationAttorney" type="BondObligationAttorneyType">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о заявителе, уполномоченном представителе Залогодателя (Эмитента)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FormUZ3">
+        <xsd:annotation>
+          <xsd:documentation>о возникновении залога (ДУЗ)</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PersonalProperties">
+              <xsd:annotation>
+                <xsd:documentation>Движимое имущество, переданное в залог</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="PersonalProperty" type="PersonalPropertyType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Имущество</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="Pledgors">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Залогодателе(ях)</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Pledgor" type="PMCPledgorType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Залогодатель</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:choice>
+              <xsd:element name="NoSyndicatedLoan">
+                <xsd:annotation>
+                  <xsd:documentation>Сценарий 1 - без договора синдицированного кредита</xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="Pledgee">
+                      <xsd:annotation>
+                        <xsd:documentation>Сведения о Залогодержателе(ях)</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element name="Pledgee" type="PMCPledgeeType" maxOccurs="unbounded">
+                            <xsd:annotation>
+                              <xsd:documentation>Залогодержатель</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="PledgeContracts" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>Сведения о договоре(ах) залога, иной сделке, на основании которой возникает залог</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element name="PledgeContract" type="PledgeContractType" maxOccurs="unbounded">
+                            <xsd:annotation>
+                              <xsd:documentation>Сведения о договоре залога, иной сделке, на основании которой возникает залог в силу закона</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="PledgeManager" type="PMCPledgeManagerType">
+                      <xsd:annotation>
+                        <xsd:documentation>Сведения об управляющем залогом</xsd:documentation>
+                      </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element name="PledgeManagementContract" type="PledgeManagementContractType">
+                      <xsd:annotation>
+                        <xsd:documentation>Сведения о договоре управления залогом</xsd:documentation>
+                      </xsd:annotation>
+                    </xsd:element>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element name="SyndicatedLoan">
+                <xsd:annotation>
+                  <xsd:documentation>Сценарий 2 - с договором синдицированного кредита</xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="PledgeContracts" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>Сведения о договоре(ах) залога, иной сделке, на основании которой возникает залог</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element name="PledgeContract" type="PledgeContractType" maxOccurs="unbounded">
+                            <xsd:annotation>
+                              <xsd:documentation>Сведения о договоре залога, иной сделке, на основании которой возникает залог в силу закона</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="SyndicatedLoanContract" type="SyndicatedLoanContractType">
+                      <xsd:annotation>
+                        <xsd:documentation>Сведения о договоре синдицированного кредита</xsd:documentation>
+                      </xsd:annotation>
+                    </xsd:element>
+                    <xsd:choice>
+                      <xsd:sequence>
+                        <xsd:element name="PledgeManager" type="PMCPledgeManagerType">
+                          <xsd:annotation>
+                            <xsd:documentation>Сведения об управляющем залогом</xsd:documentation>
+                          </xsd:annotation>
+                        </xsd:element>
+                        <xsd:element name="PledgeeInRegister" type="xsd:boolean" fixed="true">
+                          <xsd:annotation>
+                            <xsd:documentation>Признак сведения о залогодержателях содержатся в реестре участников синдиката кредиторов = true</xsd:documentation>
+                          </xsd:annotation>
+                        </xsd:element>
+                        <xsd:element name="PledgeManagementContract" type="PledgeManagementContractType" minOccurs="0">
+                          <xsd:annotation>
+                            <xsd:documentation>Сведения о договоре управления залогом</xsd:documentation>
+                          </xsd:annotation>
+                        </xsd:element>
+                      </xsd:sequence>
+                      <xsd:sequence>
+                        <xsd:element name="SyndicatedCreditManager" type="PMCPledgeManagerType">
+                          <xsd:annotation>
+                            <xsd:documentation>Сведения о кредитном управляющем</xsd:documentation>
+                          </xsd:annotation>
+                        </xsd:element>
+                        <xsd:element name="PledgeeInRegister" type="xsd:boolean" fixed="true">
+                          <xsd:annotation>
+                            <xsd:documentation>Признак сведения о залогодержателях содержатся в реестре участников синдиката кредиторов = true</xsd:documentation>
+                          </xsd:annotation>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:choice>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+            </xsd:choice>
+            <xsd:element name="PMCNotificationApplicant" type="PMCPledgeNotificationApplicantType">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Заявителе</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FormUI3">
+        <xsd:annotation>
+          <xsd:documentation>об изменении залога (ДУЗ)</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CreationReferenceNumber" type="CreationReferenceNumberType">
+              <xsd:annotation>
+                <xsd:documentation>Регистрационный номер уведомления о возникновении залога</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="PersonalProperties" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Движимое имущество, переданное в залог</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="PersonalProperty" type="PersonalPropertyType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Имущество</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="Pledgors" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Залогодателе(ях)</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Pledgor" type="PMCPledgorType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Залогодатель</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:choice minOccurs="0">
+              <xsd:element name="NoSyndicatedLoan">
+                <xsd:annotation>
+                  <xsd:documentation>Сценарий 1 - без договора синдицированного кредита</xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="Pledgee" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>Измененные сведения о Залогодержателе(ях)</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element name="Pledgee" type="PMCPledgeeType" maxOccurs="unbounded">
+                            <xsd:annotation>
+                              <xsd:documentation>Залогодержатель</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="PledgeContracts" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>Измененные сведения о договоре(ах) залога, иной сделке, на основании которой возникает залог</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element name="PledgeContract" type="PledgeContractType" maxOccurs="unbounded">
+                            <xsd:annotation>
+                              <xsd:documentation>Сведения о договоре залога, иной сделке, на основании которой возникает залог в силу закона</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="PledgeManagerChanges" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>Изменения в части управляющего залогом</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:choice>
+                          <xsd:element name="PledgeManager" type="PMCPledgeManagerType">
+                            <xsd:annotation>
+                              <xsd:documentation>Измененные сведения об управляющем залогом</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                          <xsd:element name="PledgeManagerExclusion" type="xsd:boolean" fixed="true">
+                            <xsd:annotation>
+                              <xsd:documentation>Признак исключения сведений об управляющем залогом = true</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:choice>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="PledgeManagementContractChanges" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>Изменения в части договора управления залогом</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:choice>
+                          <xsd:element name="PledgeManagementContract" type="PledgeManagementContractType">
+                            <xsd:annotation>
+                              <xsd:documentation>Измененные сведения о договоре управления залогом</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                          <xsd:element name="PledgeManagementContractExclusion" type="xsd:boolean" fixed="true">
+                            <xsd:annotation>
+                              <xsd:documentation>Признак исключения сведений о договоре управления залогом = true</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:choice>
+                      </xsd:complexType>
+                    </xsd:element>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element name="SyndicatedLoan">
+                <xsd:annotation>
+                  <xsd:documentation>Сценарий 2 - с договором синдицированного кредита</xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="PledgeContracts" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>Измененные сведения о договоре(ах) залога</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element name="PledgeContract" type="PledgeContractType" maxOccurs="unbounded">
+                            <xsd:annotation>
+                              <xsd:documentation>Изменения сведений о договоре залога, иной сделке, на основании которой возникает залог в силу закона</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:choice minOccurs="0">
+                      <!--Ветка 1: реквизиты договора-->
+                      <xsd:element name="SyndicatedLoanContract" type="SyndicatedLoanContractType">
+                        <xsd:annotation>
+                          <xsd:documentation>Изменение сведений о договоре синдицированного кредита</xsd:documentation>
+                        </xsd:annotation>
+                      </xsd:element>
+                      <!--Ветка 2: признак исключения-->
+                      <xsd:element name="SyndicatedLoanContractExclusion" type="xsd:boolean" fixed="true">
+                        <xsd:annotation>
+                          <xsd:documentation>Признак исключения сведений о договоре синдицированного кредита (займа) = true</xsd:documentation>
+                        </xsd:annotation>
+                      </xsd:element>
+                    </xsd:choice>
+                    <xsd:element name="PledgeManagerChanges" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>Изменения в части управляющего залогом</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:choice>
+                          <xsd:sequence>
+                            <xsd:annotation>
+                              <xsd:documentation>Изменения сведений об управляющем залогом, в том числе его включение после исключения</xsd:documentation>
+                            </xsd:annotation>
+                            <xsd:element name="PledgeManager" type="PMCPledgeManagerType">
+                              <xsd:annotation>
+                                <xsd:documentation>Измененные сведения об управляющем залогом</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="PledgeeInRegister" type="xsd:boolean" fixed="true">
+                              <xsd:annotation>
+                                <xsd:documentation>Признак сведения о залогодержателях содержатся в реестре участников синдиката кредиторов = true</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                          </xsd:sequence>
+                          <xsd:sequence>
+                            <xsd:annotation>
+                              <xsd:documentation>Исключение сведений об управляющем залогом</xsd:documentation>
+                            </xsd:annotation>
+                            <xsd:element name="PledgeManagerExclusion" type="xsd:boolean" fixed="true">
+                              <xsd:annotation>
+                                <xsd:documentation>Признак исключения сведений об управляющем залогом = true</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="PledgeeInRegister" type="xsd:boolean" fixed="false">
+                              <xsd:annotation>
+                                <xsd:documentation>Признак сведения о залогодержателях содержатся в реестре участников синдиката кредиторов = false</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="Pledgee">
+                              <xsd:annotation>
+                                <xsd:documentation>Сведения о Залогодержателе(ях)</xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="Pledgee" type="PMCPledgeeType" maxOccurs="unbounded">
+                                    <xsd:annotation>
+                                      <xsd:documentation>Залогодержатель</xsd:documentation>
+                                    </xsd:annotation>
+                                  </xsd:element>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                          </xsd:sequence>
+                        </xsd:choice>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="PledgeManagementContractChanges" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>Изменения в части договора управления залогом</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:choice>
+                          <xsd:element name="PledgeManagementContract" type="PledgeManagementContractType" minOccurs="0">
+                            <xsd:annotation>
+                              <xsd:documentation>Измененные сведения о договоре управления залогом</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                          <xsd:element name="PledgeManagementContractExclusion" type="xsd:boolean" fixed="true">
+                            <xsd:annotation>
+                              <xsd:documentation>Признак исключения сведений о договоре управления залогом</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:choice>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="SyndicatedCreditManagerChanges" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>Изменения в части кредитного управляющего</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:choice>
+                          <xsd:sequence>
+                            <xsd:annotation>
+                              <xsd:documentation>Изменения сведений о кредитном управляющем, в том числе его включение после исключения</xsd:documentation>
+                            </xsd:annotation>
+                            <xsd:element name="SyndicatedCreditManager" type="PMCPledgeManagerType">
+                              <xsd:annotation>
+                                <xsd:documentation>Измененные сведения об управляющем залогом</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="PledgeeInRegister" type="xsd:boolean" fixed="true">
+                              <xsd:annotation>
+                                <xsd:documentation>Признак сведения о залогодержателях содержатся в реестре участников синдиката кредиторов = true</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                          </xsd:sequence>
+                          <xsd:sequence>
+                            <xsd:annotation>
+                              <xsd:documentation>Исключение сведений о кредитном управляющем</xsd:documentation>
+                            </xsd:annotation>
+                            <xsd:element name="SyndicatedCreditManagerExclusion" type="xsd:boolean" fixed="true">
+                              <xsd:annotation>
+                                <xsd:documentation>Признак исключения сведений о  кредитном управляющем = true</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="PledgeeInRegister" type="xsd:boolean" fixed="false">
+                              <xsd:annotation>
+                                <xsd:documentation>Признак сведения о залогодержателях содержатся в реестре участников синдиката кредиторов = false</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="Pledgee">
+                              <xsd:annotation>
+                                <xsd:documentation>Сведения о Залогодержателе(ях)</xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="Pledgee" type="PMCPledgeeType" maxOccurs="unbounded">
+                                    <xsd:annotation>
+                                      <xsd:documentation>Залогодержатель</xsd:documentation>
+                                    </xsd:annotation>
+                                  </xsd:element>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                          </xsd:sequence>
+                        </xsd:choice>
+                      </xsd:complexType>
+                    </xsd:element>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+            </xsd:choice>
+            <xsd:element name="PMCNotificationApplicants" type="PMCPledgeNotificationApplicantsType">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Заявителе (ях)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FormUP3">
+        <xsd:annotation>
+          <xsd:documentation>об исключении сведений о залоге  (ДУЗ)</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CreationReferenceNumber" type="CreationReferenceNumberType">
+              <xsd:annotation>
+                <xsd:documentation>Регистрационный номер уведомления о возникновении залога</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:choice>
+              <xsd:element name="PledgeExclusion" type="xsd:boolean" fixed="true">
+                <xsd:annotation>
+                  <xsd:documentation>уведомляю об исключении сведений о залоге движимого имущества</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="PledgeeExclusion" type="xsd:boolean" fixed="true">
+                <xsd:annotation>
+                  <xsd:documentation>уведомляю об исключении сведений о залоге движимого имущества в отношении принадлежащих мне прав на заложенное имущество</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+            </xsd:choice>
+            <xsd:element name="PMCNotificationApplicant" type="PMCPledgeNotificationApplicantType">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Заявителе</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="FormUP4">
+        <xsd:annotation>
+          <xsd:documentation>об исключении сведений о залоге на основании судебного акта</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CreationReferenceNumber" type="CreationReferenceNumberType">
+              <xsd:annotation>
+                <xsd:documentation>Регистрационный номер уведомления о возникновении залога</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="PersonalProperties" minOccurs="0" maxOccurs="1">
+              <xsd:annotation>
+                <xsd:documentation>Движимое имущество, переданное в залог, , подлежащее исключению из реестра</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="PersonalProperty" type="AllPersonalPropertyType" maxOccurs="unbounded">
+                    <xsd:annotation>
+                      <xsd:documentation>Имущество</xsd:documentation>
+                    </xsd:annotation>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="JANotificationApplicant" type="JANotificationApplicantType">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о Заявителе</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:choice>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <xsd:complexType name="PledgeNotificationToNotaryType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Уведомление, подаваемое нотариусу 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NotificationId" type="guidType">
+        <xsd:annotation>
+          <xsd:documentation>Уникальный идентификатор уведомления</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotificationData" type="PledgeNotificationDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные уведомления</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element ref="BankData" minOccurs="0"/>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+    <xsd:attribute name="SendType" type="SendType"/>
+  </xsd:complexType>
+  <!--================================ типы для уведомления об исключении на основании судебного акта (УП4)-->
+  <xsd:complexType name="JudicialActType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Реквизиты судебного акта</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="String1-1000Type">
+        <xsd:annotation>
+          <xsd:documentation>Наименование судебного акта</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Number" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Номер судебного акта</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Date" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата судебного акта</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="JANotificationApplicantType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Заявитель для уведомления об исключении на основании судебного акта (УП4)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:choice>
+        <xsd:element name="Organization">
+          <xsd:annotation>
+            <xsd:documentation>Заявитель - организация</xsd:documentation>
+          </xsd:annotation>
+          <xsd:complexType>
+            <xsd:choice>
+              <xsd:element name="RussianOrganization" type="RussianOrganizationType">
+                <xsd:annotation>
+                  <xsd:documentation>Заявитель - российская организация</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="ForeignOrganizationApplicant" type="ForeignOrganizationType">
+                <xsd:annotation>
+                  <xsd:documentation>Заявитель - иностранная организация</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+            </xsd:choice>
+          </xsd:complexType>
+        </xsd:element>
+        <xsd:element name="PrivatePerson" type="PrivatePersonType">
+          <xsd:annotation>
+            <xsd:documentation>Заявитель - физическое лицо</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="JudicialActs">
+        <xsd:annotation>
+          <xsd:documentation>Реквизиты судебных актов</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="JudicialAct" type="JudicialActType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Реквизиты судебного акта</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="Attorney" type="PledgeNotificationAttorneyType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Информация о представителе заявителя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <!--================================ типы для Свидетельства о регистрации уведомления о залоге и Сообщения об отказе в регистрации уведомления-->
+  <xsd:complexType name="RegistrationCertificateDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Основные данные свидетельства о регистрации уведомления 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NotificationReferenceNumber" type="NotificationReferenceNumberType" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>Регистрационный номер</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RegistrationTime" type="DateTimeType" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>Дата и время регистрации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotificationData" type="PledgeNotificationDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные уведомления, на основании которого выдан сертификат</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <xsd:complexType name="RegistrationCertificateNotaryDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Данные нотариуса для свидетельства о регистрации уведомления или отказе</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="IssuePlace" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Место выдачи свидетельства или отказа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="IssueDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата выдачи свидетельства или отказа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryName" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>ФИО выдавшего свидетельство или отказ (нотариуса или врио)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryJobTitle" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Должность выдавшего свидетельство или отказ, включая округ (нотариуса или врио)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryJobTitleShort" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Должность выдавшего свидетельство или отказ (нотариуса или врио)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryID" type="String8Type">
+        <xsd:annotation>
+          <xsd:documentation>ID нотариуса</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SignerID" type="String8Type">
+        <xsd:annotation>
+          <xsd:documentation>ID подписавшего документ - (нотариуса или врио)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RegistryNumber" type="String1-25Type">
+        <xsd:annotation>
+          <xsd:documentation>Реестровый номер свидетельства или отказа (генерируется системой автоматически, как для свидетельства, так и для отказа)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Tariff" type="MoneyType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Взыскано госпошлины (по тарифу), в случае отказа, поле скрывается</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Recovered" type="MoneyType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Взыскано за техническую и правовую работу</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Discount" type="MoneyType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сумма предоставленной льготы</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="RegistrationRejectMessageNotaryDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Данные нотариуса для сообщения об отказе в регистрации уведомления</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="IssueDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата отказа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryName" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>ФИО отказавшего (нотариуса или врио)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryJobTitle" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Должность отказавшего, включая округ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryJobTitleShort" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Должность отказавшего</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryID" type="String8Type">
+        <xsd:annotation>
+          <xsd:documentation>ID нотариуса</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SignerID" type="String8Type">
+        <xsd:annotation>
+          <xsd:documentation>ID подписавшего документ - нотариуса или врио</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="RegistrationCertificateType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Свидетельство о регистрации уведомления 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="RegistrationCertificateId" type="guidType"/>
+      <xsd:element name="NotificationId" type="guidType"/>
+      <xsd:element name="RegistrationCertificateData" type="RegistrationCertificateDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные свидетельства</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RegistrationCertificateNotaryData" type="RegistrationCertificateNotaryDataType">
+        <xsd:annotation>
+          <xsd:documentation>Данные свидетельства, заполняемые нотариусом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <xsd:complexType name="RegistrationRejectMessageType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Сообщение об отказе в регистрации уведомления 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="RegistrationRejectId" type="guidType"/>
+      <xsd:element name="NotificationId" type="guidType"/>
+      <xsd:element name="RejectReason" type="String1-4000Type"/>
+      <xsd:element name="NotificationData" type="PledgeNotificationDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные уведомления, по регистрации которого выдан отказ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RegistrationRejectNotaryData" type="RegistrationRejectMessageNotaryDataType">
+        <xsd:annotation>
+          <xsd:documentation>Данные сообщения об отказе, заполняемые нотариусом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <!--================================ XML документы-->
+  <xsd:element name="PledgeNotificationToNotary" type="PledgeNotificationToNotaryType">
+    <xsd:annotation>
+      <xsd:documentation>Уведомление о залоге движимого имущества, подаваемое нотариусу</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:element name="RegistrationCertificate" type="RegistrationCertificateType">
+    <xsd:annotation>
+      <xsd:documentation>Свидетельство о регистрации уведомления, выдаваемое нотариусом</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:element name="RegistrationRejectMessage" type="RegistrationRejectMessageType">
+    <xsd:annotation>
+      <xsd:documentation>Сообщение об отказе в регистрации уведомления, направляемое нотариусом</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <!--================================-->
+  <!--================================================================-->
+  <!--================================ дополнительные типы и документы ***-->
+  <!--================================ дополнительные типы и документы для выписок-->
+  <!--================================ типы для Запроса на получение выписки из реестра уведомлений о залоге-->
+  <xsd:simpleType name="FormType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Форма предоставления сведений (1- в виде бумажного документа,2-в виде электронного документа)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="1">
+        <xsd:annotation>
+          <xsd:documentation>в виде бумажного документа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="2">
+        <xsd:annotation>
+          <xsd:documentation>в виде электронного документа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="ReceivingType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Способ получения сведений (1-при личной явке, 2-веб-сервис, 3-удалённо)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="1">
+        <xsd:annotation>
+          <xsd:documentation>при личной явке</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="2">
+        <xsd:annotation>
+          <xsd:documentation>веб-сервис</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="3">
+        <xsd:annotation>
+          <xsd:documentation>удалённо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="ExtractTypeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Вид выписки (1 - КВ1/short, 2 - КВ2/overall, 3- РВ2/extended)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="1">
+        <xsd:annotation>
+          <xsd:documentation>КВ1 - краткая выписка любому лицу</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="2">
+        <xsd:annotation>
+          <xsd:documentation>КВ2 - краткая выписка залогодателю или залогодержателю</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="3">
+        <xsd:annotation>
+          <xsd:documentation>РВ2 - расширенная выписка залогодателю или залогодержателю</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="RequestApplicantRoleType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Роль заявителя при получении выписки (1 - залогодатель, 2 - залогодержатель, 3 - управляющий залогом, 4 - любое прочее лицо, 5 - кредитный управляющий)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="1">
+        <xsd:annotation>
+          <xsd:documentation>заявителем является залогодатель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="2">
+        <xsd:annotation>
+          <xsd:documentation>заявителем является залогодержатель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="3">
+        <xsd:annotation>
+          <xsd:documentation>управляющий залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="4">
+        <xsd:annotation>
+          <xsd:documentation>заявителем является любое другое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+      <xsd:enumeration value="5">
+        <xsd:annotation>
+          <xsd:documentation>заявителем является кредитный управляющий</xsd:documentation>
+        </xsd:annotation>
+      </xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="RussianOrganizationRequestDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание российского юридического лица для запроса на получение выписки</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NameFull" type="OrganizationNameFullType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Полное наименование организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="OGRN" type="OrganizationOGRNType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ОГРН организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="INN" type="OrganizationINNType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ИНН организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ForeignOrganizationRequestDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание иностранного юридического лица для запроса на получение выписки</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NameFull" type="OrganizationNameFullType">
+        <xsd:annotation>
+          <xsd:documentation>Полное наименование организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RN" type="ForeignOrganizationRNType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Регистрационный номер организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="INN" type="ForeignOrganizationINNType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ИНН организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="SoleProprietorRequestDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание индивидуального предпринимателя для запроса на получение выписки</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="OGRNIP" type="SoleProprietorOGRNType">
+        <xsd:annotation>
+          <xsd:documentation>ОГРН индивидуального предпринимателя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="INN" type="PrivatePersonINNType">
+        <xsd:annotation>
+          <xsd:documentation>ИНН физического лица</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BirthDate" type="DateType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Дата рождения</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Region" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Cубъект РФ</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Code" type="RegionCodeType">
+              <xsd:annotation>
+                <xsd:documentation>Код субъекта РФ</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="Name" type="String1-60Type">
+              <xsd:annotation>
+                <xsd:documentation>Наименование субъекта РФ</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PersonDocument" type="PrivatePersonDocumentType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Документ, удостоверяющий личность</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PrivatePersonRequestDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание физического лица для запроса на получение выписки</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BirthDate" type="DateType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Дата рождения</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Region" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Cубъект РФ</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Code" type="RegionCodeType">
+              <xsd:annotation>
+                <xsd:documentation>Код субъекта РФ</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="Name" type="String1-60Type">
+              <xsd:annotation>
+                <xsd:documentation>Наименование субъекта РФ</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PersonDocument" type="PrivatePersonDocumentType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Документ, удостоверяющий личность</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PledgorRequestPersonalPropertyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Имущество залогодателя для запроса на получение выписки</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice minOccurs="0">
+      <xsd:annotation>
+        <xsd:documentation>Реквизиты имущества залогодателя, указанные в запросе</xsd:documentation>
+      </xsd:annotation>
+      <xsd:element name="VehicleProperty">
+        <xsd:annotation>
+          <xsd:documentation>Транспортное средство</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:choice>
+              <xsd:element name="VIN" type="VehiclePropertyVINType">
+                <xsd:annotation>
+                  <xsd:documentation>VIN</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="PIN" type="VehiclePropertyPINType">
+                <xsd:annotation>
+                  <xsd:documentation>PIN</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+            </xsd:choice>
+            <xsd:element name="ChassisNumber" type="String1-25Type" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Номер шасси (рамы) (при наличии)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="BodyNumber" type="String1-20Type" minOccurs="0">
+              <xsd:annotation>
+                <xsd:documentation>Номер кузова (при наличии)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="OtherProperty">
+        <xsd:annotation>
+          <xsd:documentation>Иное имущество</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ID" type="OtherPropertyIDType">
+              <xsd:annotation>
+                <xsd:documentation>Идентификатор прочего имущества</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="BondObligationProperty">
+        <xsd:annotation>
+          <xsd:documentation>Облигации</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="IssueNumber" type="String1-60Type">
+              <xsd:annotation>
+                <xsd:documentation>Государственный регистрационный номер выпуска облигаций</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="IssueDate" type="DateType">
+              <xsd:annotation>
+                <xsd:documentation>Дата государственной регистрации выпуска облигаций</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="PledgorRequestType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание залогодателя и его имущества для запроса</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:choice>
+        <xsd:annotation>
+          <xsd:documentation>Реквизиты залогодателя, указанные в запросе</xsd:documentation>
+        </xsd:annotation>
+        <xsd:element name="RussianOrganization" type="RussianOrganizationRequestDataType">
+          <xsd:annotation>
+            <xsd:documentation>Российское юридическое лицо</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="ForeignOrganization" type="ForeignOrganizationRequestDataType">
+          <xsd:annotation>
+            <xsd:documentation>Иностранное юридическое лицо</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="SoleProprietor" type="SoleProprietorRequestDataType">
+          <xsd:annotation>
+            <xsd:documentation>Индивидуальный предприниматель</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="PrivatePerson" type="PrivatePersonRequestDataType">
+          <xsd:annotation>
+            <xsd:documentation>Физическое лицо</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="PersonalProperties" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Имущество залогодателя, указанное в запросе</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PersonalProperty" type="PledgorRequestPersonalPropertyType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Имущество</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="RequestAttorneyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание уполномоченного представителя - физического лица для запроса на получение выписки</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Authority" type="String1-1000Type">
+        <xsd:annotation>
+          <xsd:documentation>Основания полномочий представителя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="RequestApplicantType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Заявитель для запроса на получение выписки</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Role" type="RequestApplicantRoleType">
+        <xsd:annotation>
+          <xsd:documentation>Какой стороной подается заявление на получение выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:choice>
+        <xsd:element name="Organization">
+          <xsd:annotation>
+            <xsd:documentation>Заявитель - организация</xsd:documentation>
+          </xsd:annotation>
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="NameFull" type="OrganizationNameFullType">
+                <xsd:annotation>
+                  <xsd:documentation>Полное наименование организации</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="URN" type="OrganizationURNType" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>ОГРН или регистрационный номер юридического лица в стране его регистрации</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+        <xsd:element name="SoleProprietor">
+          <xsd:annotation>
+            <xsd:documentation>Заявитель - индивидуальный предприниматель</xsd:documentation>
+          </xsd:annotation>
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="OGRNIP" type="SoleProprietorOGRNType" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>ОГРН индивидуального предпринимателя</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="INN" type="PrivatePersonINNType" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>ИНН физического лица</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="Name" type="PrivatePersonNameType">
+                <xsd:annotation>
+                  <xsd:documentation>ФИО по элементам</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+        <xsd:element name="PrivatePerson" type="PrivatePersonNameType">
+          <xsd:annotation>
+            <xsd:documentation>Заявитель - физическое лицо</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="Attorney" type="RequestAttorneyType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Информация о представителе заявителя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="RequestDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Основные данные запроса на получение выписки из реестра уведомлений 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:choice>
+        <xsd:element name="ByReferenceNumber">
+          <xsd:annotation>
+            <xsd:documentation>о всех уведомлениях с регистрационным номером уведомления о возникновении залога</xsd:documentation>
+          </xsd:annotation>
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="CreationReferenceNumber" type="CreationReferenceNumberType">
+                <xsd:annotation>
+                  <xsd:documentation>Регистрационный номер уведомления о возникновении залога</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+        <xsd:element name="ByPledgor" type="PledgorRequestType">
+          <xsd:annotation>
+            <xsd:documentation>о всех залогах определенного залогодателя</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="Applicant" type="RequestApplicantType">
+        <xsd:annotation>
+          <xsd:documentation>Заявитель (ФИО физического лица либо наименование организации)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Form" type="FormType">
+        <xsd:annotation>
+          <xsd:documentation>Форма предоставления сведений (1- в виде бумажного документа, 2-в виде электронного документа)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Receiving" type="ReceivingType">
+        <xsd:annotation>
+          <xsd:documentation>Способ получения сведений (1-при личной явке, 2-веб-сервис, 3-удалённо)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <xsd:complexType name="RequestNotaryDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Данные нотариуса</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NotaryID" type="String8Type">
+        <xsd:annotation>
+          <xsd:documentation>ID нотариуса</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SignerID" type="String8Type" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ID врио</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="RequestType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Запрос на получение выписки из реестра уведомлений от нотариуса 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="RequestData" type="RequestDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные запроса</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RequestNotaryData" type="RequestNotaryDataType">
+        <xsd:annotation>
+          <xsd:documentation>Данные нотариуса</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExtractType" type="ExtractTypeType">
+        <xsd:annotation>
+          <xsd:documentation>Вид запрашиваемой выписки (1 - КВ1, 2- КВ2, 3- РВ2)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <xsd:complexType name="RequestRejectMessageNotaryDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Данные нотариуса для сообщения об отказе в выдаче выписки</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="IssueDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата отказа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryName" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>ФИО отказавшего (нотариуса или врио)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryJobTitle" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Должность отказавшего, включая округ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryJobTitleShort" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Должность отказавшего</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryID" type="String8Type">
+        <xsd:annotation>
+          <xsd:documentation>ID нотариуса</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="RequestRejectMessageType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Сообщение об отказе в выдаче выписки из реестра уведомлений 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="RequestData" type="RequestDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные запроса</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RequestRejectNotaryData" type="RequestRejectMessageNotaryDataType">
+        <xsd:annotation>
+          <xsd:documentation>Данные нотариуса</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExtractType" type="ExtractTypeType">
+        <xsd:annotation>
+          <xsd:documentation>Вид запрашиваемой выписки (1 - КВ1, 2- КВ2, 3- РВ2)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RejectReason" type="String1-4000Type">
+        <xsd:annotation>
+          <xsd:documentation>Причина отказа</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <!--================================ типы для разных видов Выписок из реестра уведомлений о залоге-->
+  <xsd:simpleType name="ExtractReferenceNumberType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Регистрационный номер выписки 2018-123-123456</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="15"/>
+      <xsd:pattern value="[0-9]{4}-[0-9]{3}-[0-9]{6}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="ExtractPersonalPropertyType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Информация о движимом имуществе, переданном в залог для всех видов выписок (включая облигации)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="VehicleProperty" type="VehiclePropertyType">
+        <xsd:annotation>
+          <xsd:documentation>Транспортное средство</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="OtherProperty" type="OtherPropertyType">
+        <xsd:annotation>
+          <xsd:documentation>Иное имущество</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BondObligationProperty" type="BondObligationPropertyType">
+        <xsd:annotation>
+          <xsd:documentation>Облигации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractPledgeBasisType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Информация об основании возникновения залога для всех видов выписок (включая облигации и договор синдицированного кредита)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <!--PledgeContracts может быть всегда (0 или 1 раз)-->
+      <xsd:element name="PledgeContracts" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о договоре(ах) залога, иной сделке, на основании которой возникает залог</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PledgeContract" type="PledgeContractType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Сведения о договоре залога, иной сделке, на основании которой возникает залог в силу закона</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <!--А здесь выбор: Либо BondObligationResolution, либо SyndicatedLoanContract-->
+      <xsd:choice minOccurs="0">
+        <xsd:element name="BondObligationResolution" type="BondObligationResolutionType">
+          <xsd:annotation>
+            <xsd:documentation>Сведения о решении о выпуске облигаций</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="SyndicatedLoanContract" type="SyndicatedLoanContractType">
+          <xsd:annotation>
+            <xsd:documentation>Сведения о договоре синдицированного кредита</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractApplicantType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Информация о заявителе (ях)  и его (их) представителе (ях) из уведомления для всех видов выписок (включая облигации)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="NotificationApplicant" type="PledgeNotificationApplicantType" maxOccurs="unbounded">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о заявителе из уведомлений УЗ1, УИ1 и УП1</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BondObligationAttorney" type="BondObligationAttorneyType">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о заявителе, уполномоченном представителе Залогодателя (Эмитента) из уведомлений УЗ2, УИ2 и УП2</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PMCNotificationApplicants" type="PMCPledgeNotificationApplicantsType">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о Заявителе (ях) из уведомлений УЗ3, УИ3 и УП3</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="JANotificationApplicant" type="JANotificationApplicantType">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о Заявителе из уведомления УП4</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractionNotaryDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Данные нотариуса для документа выписки</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="IssuePlace" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Место выдачи выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="IssueTime" type="DateTimeType">
+        <xsd:annotation>
+          <xsd:documentation>Дата выдачи выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryName" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>ФИО выдавшего выписку (нотариуса или врио)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryJobTitle" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Должность выдавшего выписку, включая округ (нотариуса или врио)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryJobTitleShort" type="String1-255Type">
+        <xsd:annotation>
+          <xsd:documentation>Должность выдавшего выписку (нотариуса или врио)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotaryID" type="String8Type">
+        <xsd:annotation>
+          <xsd:documentation>ID нотариуса</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SignerID" type="String8Type">
+        <xsd:annotation>
+          <xsd:documentation>ID подписавшего документ - (нотариуса или врио)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RegistryNumber" type="String1-25Type">
+        <xsd:annotation>
+          <xsd:documentation>Реестровый номер  (генерируется системой автоматически, как для свидетельства так и для отказа)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Tariff" type="MoneyType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Взыскано госпошлины (по тарифу), в случае отказа, поле скрывается</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Recovered" type="MoneyType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Взыскано за техническую и правовую работу</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <!--================================ типы для Выписки из реестра уведомлений о залоге для залогодателя или залогодержателя (расширенной РВ2 и краткой КВ2)-->
+  <xsd:complexType name="ExtractPledgeeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Информация о Залогодержателе (включая облигации)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="Organization" type="OrganizationType">
+        <xsd:annotation>
+          <xsd:documentation>Юридическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SoleProprietor" type="SoleProprietorType">
+        <xsd:annotation>
+          <xsd:documentation>Индивидуальный предприниматель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PrivatePerson" type="PrivatePersonType">
+        <xsd:annotation>
+          <xsd:documentation>Физическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BondObligationPledgee" type="BondObligationPledgeeType"/>
+      <xsd:element name="PublicationDisclaimer" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation>Отказ от публикации информации о залогодержателе в информационно-телекоммуникационной сети «Интернет» в соответствии с частью 5 статьи 103.3 Основ законодательства Российской Федерации о нотариате по основанию, указанному в постановлении Правительства Российской Федерации от 25.01.2018 № 65 «Об установлении ограничений на публикацию информации о залогодержателе движимого имущества в информационно-телекоммуникационной сети «Интернет»</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractPledgorType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Информация о Залогодателе (включая ИП)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="Organization" type="OrganizationType">
+        <xsd:annotation>
+          <xsd:documentation>Юридическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SoleProprietor" type="SoleProprietorType">
+        <xsd:annotation>
+          <xsd:documentation>Индивидуальный предприниматель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PrivatePerson" type="PrivatePersonType">
+        <xsd:annotation>
+          <xsd:documentation>Физическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractNotificationDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Основные данные одного уведомления для расширенной выписки РВ2</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NotificationReferenceNumber" type="NotificationReferenceNumberType">
+        <xsd:annotation>
+          <xsd:documentation>Регистрационный номер</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RegistrationTime" type="DateTimeType">
+        <xsd:annotation>
+          <xsd:documentation>Дата и время регистрации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NotificationType" type="NotificationTypeType">
+        <xsd:annotation>
+          <xsd:documentation>Вид уведомления</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonalProperties" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Заложенное имущество</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PersonalProperty" type="ExtractPersonalPropertyType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Имущество, включая облигации</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="Pledgors" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Залогодатели</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Pledgor" type="ExtractPledgorType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Залогодатель</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="Pledgee" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Залогодержатели</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Pledgee" type="ExtractPledgeeType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Залогодержатель (включая залогодержателя по облигациям)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ExcludedPledgee" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Исключеные Залогодержатели (ст. 103.5-1 Основ)</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Pledgee" type="ExtractPledgeeType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Залогодержатель (включая залогодержателя по облигациям)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PledgeBasis" type="ExtractPledgeBasisType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Основание залога, включая основание по облигациям и договор синдицированного кредита</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PledgeManager" type="PMCPledgeManagerType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сведения об управляющем залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PledgeManagerExclusion" type="xsd:boolean" fixed="true" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Признак исключения сведений об управляющем залогом = true</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PledgeManagementContract" type="PledgeManagementContractType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о договоре управления залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PledgeManagementContractExclusion" type="xsd:boolean" fixed="true" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Признак исключения сведений о договоре управления залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SyndicatedCreditManager" type="PMCPledgeManagerType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о кредитном управляющем</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SyndicatedCreditManagerExclusion" type="xsd:boolean" fixed="true" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Признак исключения сведений о кредитном управляющем = true</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="CreditManagementContractExclusion" type="xsd:boolean" fixed="true" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Признак исключения сведений о договоре синдицированного кредита</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Applicant" type="ExtractApplicantType">
+        <xsd:annotation>
+          <xsd:documentation>Заявитель (включая облигации)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractOverallNotificationDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Обобщенные данные по уведомлению для выписок РВ2 или КВ2</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="CreationReferenceNumber" type="CreationReferenceNumberType">
+        <xsd:annotation>
+          <xsd:documentation>Регистрационный номер уведомления о возникновении залога</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RegistrationTime" type="DateTimeType">
+        <xsd:annotation>
+          <xsd:documentation>Дата и время регистрации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="OverallStatus" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation>Текущее состояние уведомления (актуальное/сведения исключены)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExclusionTime" type="DateTimeType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Дата и время исключения сведений</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonalProperties" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Заложенное имущество</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PersonalProperty" type="ExtractPersonalPropertyType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Имущество, включая облигации</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="Pledgors" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Залогодатели</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Pledgor" type="ExtractPledgorType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Залогодатель</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="Pledgee" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Залогодержатели</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Pledgee" type="ExtractPledgeeType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Залогодержатель (включая залогодержателя по облигациям)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PledgeeInRegister" type="xsd:boolean" fixed="true" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Признак сведения о залогодержателях содержатся в реестре участников синдиката кредиторов = true</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExcludedPledgee" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Исключеные Залогодержатели (ст. 103.5-1 Основ)</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Pledgee" type="ExtractPledgeeType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Залогодержатель (включая залогодержателя по облигациям)</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PledgeBasis" type="ExtractPledgeBasisType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Основание залога, включая основание по облигациям и договор синдицированного кредита</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PledgeManager" type="PMCPledgeManagerType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сведения об управляющем залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PledgeManagementContract" type="PledgeManagementContractType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о договоре управления залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SyndicatedCreditManager" type="PMCPledgeManagerType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о кредитном управляющем</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Applicant" type="ExtractApplicantType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Заявитель (включая облигации)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractOverallDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Основные данные краткой выписки из реестра уведомлений (КВ2) 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="ExtractReferenceNumber" type="ExtractReferenceNumberType">
+        <xsd:annotation>
+          <xsd:documentation>Регистрационный номер выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExtractActuality" type="xsd:dateTime">
+        <xsd:annotation>
+          <xsd:documentation>Время предоставления выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RequestData" type="RequestDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные запроса на получение выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="OverallRecords">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="OverallRecord" type="ExtractOverallNotificationDataType" minOccurs="0" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Содержание выписки</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+          <xsd:attribute name="records" type="xsd:unsignedLong" use="required"/>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractOverallType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Краткая выписка из реестра уведомлений, подписываемая нотариусом (КВ2) 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="ExtractOverallData" type="ExtractOverallDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные краткой выписки из реестра уведомлений (КВ2)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExtractNotaryData" type="ExtractionNotaryDataType">
+        <xsd:annotation>
+          <xsd:documentation>Данные нотариуса для выписки из реестра уведомлений</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractExtendedNotificationDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Обобщенные данные + история по уведомлению для выписки РВ2</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="OverallData" type="ExtractOverallNotificationDataType">
+        <xsd:annotation>
+          <xsd:documentation>Обобщенные данные уведомления</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="HistoryRecords">
+        <xsd:annotation>
+          <xsd:documentation>Все записи по данному уведомлению</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="HistoryRecord" type="ExtractNotificationDataType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Данные одного уведомления</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+          <xsd:attribute name="records" type="xsd:unsignedLong" use="required"/>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractExtendedDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Основные данные расширенной выписки из реестра уведомлений (РВ2) 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="ExtractReferenceNumber" type="ExtractReferenceNumberType">
+        <xsd:annotation>
+          <xsd:documentation>Регистрационный номер выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExtractActuality" type="xsd:dateTime">
+        <xsd:annotation>
+          <xsd:documentation>Время предоставления выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RequestData" type="RequestDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные запроса на получение выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExtendedRecords">
+        <xsd:annotation>
+          <xsd:documentation>Содержание выписки</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ExtendedRecord" type="ExtractExtendedNotificationDataType" minOccurs="0" maxOccurs="unbounded"/>
+          </xsd:sequence>
+          <xsd:attribute name="records" type="xsd:unsignedLong" use="required"/>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractExtendedType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Расширенная выписка из реестра уведомлений, подписываемая нотариусом (РВ2) 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="ExtractExtendedData" type="ExtractExtendedDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные расширенной выписки из реестра уведомлений (РВ2)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExtractNotaryData" type="ExtractionNotaryDataType">
+        <xsd:annotation>
+          <xsd:documentation>Данные нотариуса для выписки из реестра уведомлений</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <!--================================ типы для Выписки из реестра уведомлений о залоге любому лицу (краткой КВ1)-->
+  <xsd:complexType name="ExtractShortAddressRFType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Адрес в РФ (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="RegionCode" type="RegionCodeType">
+        <xsd:annotation>
+          <xsd:documentation>Код субъекта РФ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Region" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Наименование субъекта РФ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortAddressForeignType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Адрес за пределами РФ (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="CountryCode" type="CountryCodeType">
+        <xsd:annotation>
+          <xsd:documentation>Код страны</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Country" type="String1-60Type">
+        <xsd:annotation>
+          <xsd:documentation>Наименование страны</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortAddressType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Адрес физического лица (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="AddressRF" type="ExtractShortAddressRFType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес в РФ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="AddressForeign" type="ExtractShortAddressForeignType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес за пределами РФ</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortPrivatePersonType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание физического лица (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NameForeign" type="PrivatePersonNameForeignType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ФИО для иностранных граждан</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BirthDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата рождения</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonDocument" type="PrivatePersonDocumentType">
+        <xsd:annotation>
+          <xsd:documentation>Документ, удостоверяющий личность</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonAddress" type="ExtractShortAddressType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortRussianOrganizationType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание российского юридического лица (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NameFull" type="OrganizationNameFullType">
+        <xsd:annotation>
+          <xsd:documentation>Полное наименование организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="OGRN" type="OrganizationOGRNType">
+        <xsd:annotation>
+          <xsd:documentation>ОГРН организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="INN" type="OrganizationINNType">
+        <xsd:annotation>
+          <xsd:documentation>ИНН организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Address" type="ExtractShortAddressRFType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес (место нахождения) организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortForeignOrganizationType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание иностранного юридического лица (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="NameFull" type="OrganizationNameFullType">
+        <xsd:annotation>
+          <xsd:documentation>Полное наименование организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NameFullLat" type="OrganizationNameFullType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Полное наименование организации буквами латинского алфавита</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RN" type="ForeignOrganizationRNType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Регистрационный номер организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="INN" type="ForeignOrganizationINNType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ИНН организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Address" type="ExtractShortAddressForeignType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес (место нахождения) организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortSoleProprietorType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание индивидуального предпринимателя (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="OGRNIP" type="SoleProprietorOGRNType">
+        <xsd:annotation>
+          <xsd:documentation>ОГРН индивидуального предпринимателя</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="INN" type="PrivatePersonINNType">
+        <xsd:annotation>
+          <xsd:documentation>ИНН физического лица</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Name" type="PrivatePersonNameType">
+        <xsd:annotation>
+          <xsd:documentation>ФИО по элементам</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="NameForeign" type="PrivatePersonNameForeignType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ФИО для иностранных граждан</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="BirthDate" type="DateType">
+        <xsd:annotation>
+          <xsd:documentation>Дата рождения</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonDocument" type="PrivatePersonDocumentType">
+        <xsd:annotation>
+          <xsd:documentation>Документ, удостоверяющий личность</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonAddress" type="ExtractShortAddressType">
+        <xsd:annotation>
+          <xsd:documentation>Адрес</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortOrganizationType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Описание юридического лица (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="RussianOrganization" type="ExtractShortRussianOrganizationType"/>
+      <xsd:element name="ForeignOrganization" type="ExtractShortForeignOrganizationType"/>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortPledgorType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Залогодатель (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="Organization" type="ExtractShortOrganizationType">
+        <xsd:annotation>
+          <xsd:documentation>Юридическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SoleProprieto" type="ExtractShortSoleProprietorType">
+        <xsd:annotation>
+          <xsd:documentation>Индивидуальный предприниматель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PrivatePerson" type="ExtractShortPrivatePersonType">
+        <xsd:annotation>
+          <xsd:documentation>Физическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortPledgeeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Залогодержатель (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="Organization" type="ExtractShortOrganizationType">
+        <xsd:annotation>
+          <xsd:documentation>Юридическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SoleProprietor" type="ExtractShortSoleProprietorType">
+        <xsd:annotation>
+          <xsd:documentation>Индивидуальный предприниматель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PrivatePerson" type="ExtractShortPrivatePersonType">
+        <xsd:annotation>
+          <xsd:documentation>Физическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PublicationDisclaimer" type="xsd:boolean" fixed="true">
+        <xsd:annotation>
+          <xsd:documentation>Отказ от публикации информации о залогодержателе в информационно-телекоммуникационной сети «Интернет» в соответствии с частью 5 статьи 103.3 Основ законодательства Российской Федерации о нотариате по основанию, указанному в постановлении Правительства Российской Федерации от 25.01.2018 № 65 «Об установлении ограничений на публикацию информации о залогодержателе движимого имущества в информационно-телекоммуникационной сети «Интернет»</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortPMCPledgeManagerType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Управляющий залогом при наличии договора управление залогом (для краткой выписки любому лицу)</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="Organization" type="ExtractShortOrganizationType">
+        <xsd:annotation>
+          <xsd:documentation>Юридическое лицо</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SoleProprietor" type="ExtractShortSoleProprietorType">
+        <xsd:annotation>
+          <xsd:documentation>Индивидуальный предприниматель</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortNotificationDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Обобщенные данные по уведомлению для краткой выписки любому лицу КВ1</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="CreationReferenceNumber" type="CreationReferenceNumberType">
+        <xsd:annotation>
+          <xsd:documentation>Регистрационный номер</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RegistrationTime" type="DateTimeType">
+        <xsd:annotation>
+          <xsd:documentation>Дата и время регистрации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="OverallStatus" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation>Текущее состояние уведомления (актуальное/сведения исключены)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExclusionTime" type="DateTimeType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Дата и время исключения сведений</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PersonalProperties" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Заложенное имущество</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="PersonalProperty" type="ExtractPersonalPropertyType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Имущество, включая облигации</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="Pledgors" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Залогодатели</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Pledgor" type="ExtractShortPledgorType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Залогодатель</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="Pledgee" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Залогодержатели</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Pledgee" type="ExtractShortPledgeeType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Залогодержатель</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ExcludedPledgee" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Исключеные Залогодержатели (ст. 103.5-1 Основ)</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Pledgee" type="ExtractShortPledgeeType" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Залогодержатель</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PledgeBasis" type="ExtractPledgeBasisType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Основание залога, включая основание по облигациям и договор синдицированного кредита</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PledgeManager" type="ExtractShortPMCPledgeManagerType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сведения об управляющем залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PledgeManagementContract" type="PledgeManagementContractType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о договоре управления залогом</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SyndicatedCreditManager" type="PMCPledgeManagerType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Сведения о кредитном управляющем</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="PledgeeInRegister" type="xsd:boolean" fixed="true" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Признак сведения о залогодержателях содержатся в реестре участников синдиката кредиторов = true</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortDataType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Основные данные для краткой выписки из реестра уведомлений (КВ1) 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="ExtractReferenceNumber" type="ExtractReferenceNumberType">
+        <xsd:annotation>
+          <xsd:documentation>Регистрационный номер выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExtractActuality" type="xsd:dateTime">
+        <xsd:annotation>
+          <xsd:documentation>Время предоставления выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="RequestData" type="RequestDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные запроса на получение выписки</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ShortRecords">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ShortRecord" type="ExtractShortNotificationDataType" minOccurs="0" maxOccurs="unbounded">
+              <xsd:annotation>
+                <xsd:documentation>Содержание выписки</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+          <xsd:attribute name="records" type="xsd:unsignedLong" use="required"/>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="xsd:string" use="required" fixed="2.3"/>
+  </xsd:complexType>
+  <xsd:complexType name="ExtractShortType">
+    <xsd:annotation>
+      <xsd:documentation>Тип Краткая выписка из реестра уведомлений, подписываемая нотариусом (КВ1) 2.3</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="ExtractShortData" type="ExtractShortDataType">
+        <xsd:annotation>
+          <xsd:documentation>Основные данные выписки из реестра уведомлений</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="ExtractNotaryData" type="ExtractionNotaryDataType">
+        <xsd:annotation>
+          <xsd:documentation>Данные нотариуса для выписки из реестра уведомлений</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <!--================================ XML документы-->
+  <xsd:element name="Request" type="RequestType">
+    <xsd:annotation>
+      <xsd:documentation>Запрос на получение выписки из реестра уведомлений</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:element name="ExtractShort" type="ExtractShortType">
+    <xsd:annotation>
+      <xsd:documentation>Краткая выписка из реестра уведомлений, подписываемая нотариусом (КВ1)</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:element name="ExtractOverall" type="ExtractOverallType">
+    <xsd:annotation>
+      <xsd:documentation>Краткая выписка из реестра уведомлений, подписываемая нотариусом (КВ2)</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:element name="ExtractExtended" type="ExtractExtendedType">
+    <xsd:annotation>
+      <xsd:documentation>Расширенная выписка из реестра уведомлений, подписываемая нотариусом (РВ2)</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:element name="RequestRejectMessage" type="RequestRejectMessageType">
+    <xsd:annotation>
+      <xsd:documentation>Сообщение об отказе в выдаче выписки из реестра уведомлений</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <!--================================Данные банка для обмена (вне формата ведомтсва)-->
+  <xsd:element name="BankData">
+    <xsd:annotation>
+      <xsd:documentation>Данные Банка. Контейнер</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="UUID" type="xsd:token">
+          <xsd:annotation>
+            <xsd:documentation>Уникальный идентификатор документа в ИС Банка</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>

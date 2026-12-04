@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Published by JAX-WS RI (http://jax-ws.java.net). RI's version is Metro/2.4.3 (UNKNOWN_BRANCH-false; 2026-10-07T16:50:39+0300) JAXWS-RI/2.3.2 JAXWS-API/2.3.2 JAXB-RI/2.3.2 JAXB-API/2.3.2 git-revision#unknown.--><!--edited with XMLSpy v2011 rel. 2 (http://www.altova.com) by TeaM DJiNN (TeaM DJiNN)--><xsd:schema targetNamespace="http://roskazna.ru/xsd/Organization" elementFormDefault="unqualified" attributeFormDefault="unqualified" xmlns="http://roskazna.ru/xsd/Common" xmlns:ns1="http://roskazna.ru/xsd/Organization" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:import namespace="http://roskazna.ru/xsd/Common" schemaLocation="idbank_7.xsd"/>
+  <xsd:complexType name="AccountCatalogType">
+    <xsd:annotation>
+      <xsd:documentation>Описание счёта организации / банка для Каталога услуг</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Account" type="AccountNumType">
+        <xsd:annotation>
+          <xsd:documentation>Номер счёта</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Bank" type="ns1:BankType">
+        <xsd:annotation>
+          <xsd:documentation>Данные Банка, в котором открыт счёт</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="kind" default="1">
+      <xsd:annotation>
+        <xsd:documentation>Тип счёта.
+					1 - расчётный
+					2 - текущий
+					3 - корреспондентский</xsd:documentation>
+      </xsd:annotation>
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:positiveInteger">
+          <xsd:enumeration value="1"/>
+          <xsd:enumeration value="2"/>
+          <xsd:enumeration value="3"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+  </xsd:complexType>
+  <xsd:complexType name="AccountType">
+    <xsd:annotation>
+      <xsd:documentation>Описание счёта организации / банка</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Account" type="AccountNumType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Номер счёта</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="SubAccount" type="AccountNumType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Субсчет ОПУ либо его подразделения</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Bank" type="ns1:BankType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Данные Банка, в котором открыт счёт</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="kind" default="1">
+      <xsd:annotation>
+        <xsd:documentation>Тип счёта.
+					1 - расчётный
+					2 - текущий
+					3 - корреспондентский          (по умолчанию = 1)</xsd:documentation>
+      </xsd:annotation>
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="1"/>
+          <xsd:enumeration value="2"/>
+          <xsd:enumeration value="3"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="category" type="xsd:string">
+      <xsd:annotation>
+        <xsd:documentation>Категория счёта</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="blocked" type="xsd:string">
+      <xsd:annotation>
+        <xsd:documentation>Запрещено кредитование счета</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+  </xsd:complexType>
+  <xsd:complexType name="AccountsType">
+    <xsd:annotation>
+      <xsd:documentation>Список счетов</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Account" type="ns1:AccountCatalogType" maxOccurs="unbounded">
+        <xsd:annotation>
+          <xsd:documentation>Счёт организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="Payee" type="ns1:PayeeType">
+    <xsd:annotation>
+      <xsd:documentation>Получатель платежа</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:complexType name="PayeeType">
+    <xsd:annotation>
+      <xsd:documentation>Тип получателя платежа</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent>
+      <xsd:extension base="ns1:OrganizationCatalogType"/>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationCatalogType">
+    <xsd:annotation>
+      <xsd:documentation>Данные об организации для Каталога услуг</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Accounts" type="ns1:AccountsType">
+        <xsd:annotation>
+          <xsd:documentation>Счета организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Addresses" type="AddressesType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Адреса организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Contacts" type="ContactsType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Контакты организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="name" use="required">
+      <xsd:annotation>
+        <xsd:documentation>Наименование организации</xsd:documentation>
+      </xsd:annotation>
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="1"/>
+          <xsd:maxLength value="2000"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="INN" type="INN_Type" use="required">
+      <xsd:annotation>
+        <xsd:documentation>ИНН получателя</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="KPP" type="KPP_type" use="required">
+      <xsd:annotation>
+        <xsd:documentation>КПП получателя</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="OKATO" type="OKATO_Type" use="required">
+      <xsd:annotation>
+        <xsd:documentation>Код ОКАТО</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="OGRN" type="OGRN_Type">
+      <xsd:annotation>
+        <xsd:documentation>ОГРН</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationType">
+    <xsd:annotation>
+      <xsd:documentation>Данные об организации</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name">
+        <xsd:annotation>
+          <xsd:documentation>Наименование ОПУ либо его подразделения</xsd:documentation>
+        </xsd:annotation>
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:string">
+            <xsd:minLength value="1"/>
+            <xsd:maxLength value="2000"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:element>
+      <xsd:element name="INN">
+        <xsd:annotation>
+          <xsd:documentation>ИНН  ( для ИЧП = 12)</xsd:documentation>
+        </xsd:annotation>
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:string">
+            <xsd:minLength value="10"/>
+            <xsd:maxLength value="12"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:element>
+      <xsd:element name="KPP">
+        <xsd:annotation>
+          <xsd:documentation>КПП</xsd:documentation>
+        </xsd:annotation>
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:string">
+            <xsd:length value="9"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:element>
+      <xsd:element name="OGRN" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>ОГРН</xsd:documentation>
+        </xsd:annotation>
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:string">
+            <xsd:minLength value="1"/>
+            <xsd:maxLength value="100"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:element>
+      <xsd:element name="Account" type="ns1:AccountType">
+        <xsd:annotation>
+          <xsd:documentation>расчётный счет организации</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Addresses" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Адреса организации</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Address" type="AddressType" maxOccurs="unbounded"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="Contacts" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Контакты организации</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Contact" type="ContactInfoType" minOccurs="0" maxOccurs="unbounded"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="BankCatalogType">
+    <xsd:annotation>
+      <xsd:documentation>Данные банка для Каталога услуг</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence minOccurs="0">
+      <xsd:element name="CorrespondentBankAccount" type="AccountNumType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Корреспондентский счёт Банка в ЦБ (РКЦ)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Address" type="AddressesType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Адрес банка</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="Contacts" type="ContactsType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Контакты</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+    <xsd:attribute name="name">
+      <xsd:annotation>
+        <xsd:documentation>Наименование Банка, в котором открыт счёт</xsd:documentation>
+      </xsd:annotation>
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="1"/>
+          <xsd:maxLength value="100"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="BIK" type="BIK_Type" use="required">
+      <xsd:annotation>
+        <xsd:documentation>БИК Банка, в котором открыт счёт</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="SWIFT" type="SWIFT_Type">
+      <xsd:annotation>
+        <xsd:documentation>SWIFT -код Банка, в котором открыт счёт</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+  </xsd:complexType>
+  <xsd:complexType name="BankType">
+    <xsd:annotation>
+      <xsd:documentation>Данные банка, в котором открыты счета организаций</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Name" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Наименование Банка, в котором открыт счёт</xsd:documentation>
+        </xsd:annotation>
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:string">
+            <xsd:minLength value="1"/>
+            <xsd:maxLength value="100"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:element>
+      <xsd:element name="CorrespondentBankAccount" type="AccountNumType" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Корреспондентский счёт Банка в ЦБ (РКЦ)</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:choice>
+        <xsd:element name="BIK">
+          <xsd:annotation>
+            <xsd:documentation>БИК Банка, в котором открыт счёт</xsd:documentation>
+          </xsd:annotation>
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:length value="9"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:element>
+        <xsd:element name="SWIFT">
+          <xsd:annotation>
+            <xsd:documentation>SWIFT -код Банка, в котором открыт счёт</xsd:documentation>
+          </xsd:annotation>
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:length value="12"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="Address" type="AddressType" minOccurs="0"/>
+      <xsd:element name="Contacts" type="ContactInfoType" minOccurs="0" maxOccurs="unbounded"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="KFOType">
+    <xsd:annotation>
+      <xsd:documentation>Данные КФО для Страницы Оплаты</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent>
+      <xsd:extension base="ns1:OrganizationType">
+        <xsd:sequence>
+          <xsd:element name="KFOStatus">
+            <xsd:annotation>
+              <xsd:documentation>Статус ОПУ в УНИФО
+								1 - активен
+								2 -блокирован
+								3 - удалён</xsd:documentation>
+            </xsd:annotation>
+            <xsd:simpleType>
+              <xsd:restriction base="xsd:string">
+                <xsd:enumeration value="1"/>
+                <xsd:enumeration value="2"/>
+                <xsd:enumeration value="3"/>
+              </xsd:restriction>
+            </xsd:simpleType>
+          </xsd:element>
+          <xsd:element name="KFORequisites" type="ns1:BankType"/>
+          <xsd:element name="dboSiteURL" type="xsd:anyURI" minOccurs="0">
+            <xsd:annotation>
+              <xsd:documentation>Адрес сайта ДБО Банка для переадресации со Страницы Оплаты</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="certificate" type="xsd:string" minOccurs="0">
+            <xsd:annotation>
+              <xsd:documentation>Сертификат (ссылка на сертификат) для ддоступа на сайт ДБО Банка</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+</xsd:schema>

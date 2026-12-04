@@ -1,0 +1,11 @@
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+   <S:Body>
+      <ns9:LookupCustomersRs xmlns:ns2="http://www.id-sys.ru/schemas/idbank/cik/2017/0.01/" xmlns:ns3="http://roskazna.ru/xsd/Common" xmlns:ns4="http://fciit.ru/eisn/ruzdi/types/2.3" xmlns:ns5="http://www.id-sys.ru/schemas/idbank/common/2012/0.01/" xmlns:ns6="urn:cbr-ru:ed:v2.0" xmlns:ns7="http://www.id-sys.ru/schemas/idbank/notary/2014/1.00/" xmlns:ns8="http://www.id-sys.ru/schemas/idbank/esia/2015/0.01/" xmlns:ns9="http://www.id-sys.ru/schemas/idbank/customer/2015/0.01/" xmlns:ns10="http://www.id-sys.ru/schemas/idbank/ThirdPartyOrderService/2015/0.01/" xmlns:ns11="http://roskazna.ru/xsd/Organization" xmlns:ns12="urn:cbr-ru:dsig:v1.1">
+         <ns9:CustomersData>
+            <ns9:CustomerData objectID="0" objectStatus="INVALID">
+               <ns9:INNMatchResults objectID="0" objectStatus="INVALID" objectType="INN_MATCH" statusName="Сведения не соответствуют"/>
+            </ns9:CustomerData>
+         </ns9:CustomersData>
+      </ns9:LookupCustomersRs>
+   </S:Body>
+</S:Envelope>

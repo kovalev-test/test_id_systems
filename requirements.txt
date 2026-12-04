@@ -1,0 +1,5 @@
+pytest==9.2.0
+selenium==4.54.0
+allure-pytest==2.16.2
+lxml==6.2.1
+allure-python-commons

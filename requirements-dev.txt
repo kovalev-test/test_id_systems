@@ -1,0 +1,5 @@
+-r requirements.txt
+ruff==0.17.6
+mypy==2.4.1
+types-lxml==2026.2.16
+pytest-xdist==3.8.0

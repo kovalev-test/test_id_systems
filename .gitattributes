@@ -1,0 +1,3 @@
+# Сохраняем исходные переводы строк и пробелы в поставляемых схемах.
+schemas/*.xsd -text whitespace=-blank-at-eol
+schemas/*.wsdl -text whitespace=-blank-at-eol

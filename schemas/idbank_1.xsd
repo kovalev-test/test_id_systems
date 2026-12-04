@@ -1,0 +1,2352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Published by JAX-WS RI (http://jax-ws.java.net). RI's version is Metro/2.4.3 (UNKNOWN_BRANCH-false; 2026-10-07T16:50:39+0300) JAXWS-RI/2.3.2 JAXWS-API/2.3.2 JAXB-RI/2.3.2 JAXB-API/2.3.2 git-revision#unknown.--><!--edited with XMLSpy v2013 (http://www.altova.com) by  ()--><schema targetNamespace="http://www.id-sys.ru/schemas/idbank/common/2012/0.01/" elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.id-sys.ru/schemas/idbank/common/2012/0.01/" xmlns:ed="urn:cbr-ru:ed:v2.0" xmlns:ns2="http://www.id-sys.ru/schemas/idbank/notary/2014/1.00/" xmlns:esia="http://www.id-sys.ru/schemas/idbank/esia/2015/0.01/" xmlns:os="http://www.id-sys.ru/schemas/idbank/ThirdPartyOrderService/2015/0.01/" xmlns:cik="http://www.id-sys.ru/schemas/idbank/cik/2017/0.01/">
+  <import namespace="http://www.id-sys.ru/schemas/idbank/notary/2014/1.00/" schemaLocation="idbank_2.xsd"/>
+  <import namespace="http://www.id-sys.ru/schemas/idbank/esia/2015/0.01/" schemaLocation="idbank_4.xsd"/>
+  <import namespace="http://www.id-sys.ru/schemas/idbank/ThirdPartyOrderService/2015/0.01/" schemaLocation="idbank_8.xsd"/>
+  <import namespace="http://www.id-sys.ru/schemas/idbank/cik/2017/0.01/" schemaLocation="idbank_9.xsd"/>
+  <import namespace="urn:cbr-ru:ed:v2.0" schemaLocation="idbank_10.xsd"/>
+  <simpleType name="DateTime">
+    <annotation>
+      <documentation>Дата и время</documentation>
+    </annotation>
+    <restriction base="xsd:dateTime">
+      <minInclusive value="1900-01-01T00:00:00"/>
+      <maxExclusive value="2100-01-01T00:00:00"/>
+    </restriction>
+  </simpleType>
+  <complexType name="DateTimeRange">
+    <annotation>
+      <documentation>Отрезок времени</documentation>
+    </annotation>
+    <attribute name="from" type="dateTime">
+      <annotation>
+        <documentation>Время начала</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="to" type="dateTime">
+      <annotation>
+        <documentation>Время окончания</documentation>
+      </annotation>
+    </attribute>
+  </complexType>
+  <simpleType name="MessageID">
+    <annotation>
+      <documentation>Идентификатор сообщения iD Банк - ФССП</documentation>
+    </annotation>
+    <restriction base="xsd:token">
+      <minLength value="1"/>
+      <maxLength value="40"/>
+    </restriction>
+  </simpleType>
+  <complexType name="ClaimOrgGrantDataType">
+    <sequence>
+      <element name="mnemonic" type="tns:sysnameType" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Мнемоника запрашиваемого типа согласия</documentation>
+        </annotation>
+      </element>
+      <element name="expire" type="tns:expireType" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Cрок действия согласия после его утверждения пользователем (в днях)</documentation>
+        </annotation>
+      </element>
+      <element name="scopes" type="tns:scopesType" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Перечень описаний scope (областей доступа в ЕСИА) в рамках типа согласия</documentation>
+        </annotation>
+      </element>
+      <element name="context" type="tns:contextType" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Контекст запроса согласия (JSON с дополнительной информацией о запросе согласия)</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <simpleType name="statusResponseType">
+    <annotation>
+      <documentation>Тип StatusResponseType - статусы выполнения операции запроса сведения или документа организации или индивидуального предпринимателя:
+				SUCCEEDED – операция успешно выполнена (сведение или документ найден(о) и возвращён(ено) в ответе);
+				FAULT - ошибка при выполнении операции (не найдена учётная запись, не найдено запрошенное сведение или документ и др.).</documentation>
+    </annotation>
+    <restriction base="string">
+      <enumeration value="SUCCEEDED"/>
+      <enumeration value="FAULT"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="orgOidType">
+    <annotation>
+      <documentation/>
+    </annotation>
+    <restriction base="string">
+      <pattern value="\d+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="errorcodeType">
+    <restriction base="string">
+      <maxLength value="32"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="errormessageType">
+    <restriction base="string">
+      <maxLength value="512"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="ogrnOrgType">
+    <restriction base="string">
+      <pattern value="\d{13}"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="ogrnType">
+    <restriction base="string">
+      <pattern value="\d{13}|\d{15}"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="orgInnType">
+    <restriction base="string">
+      <pattern value="\d{10}|\d{12}"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="statusType">
+    <annotation>
+      <documentation>Статус достоверности сведения или документа организации или индивидуального предпринимателя</documentation>
+    </annotation>
+    <restriction base="string">
+      <enumeration value="verified_by_request">
+        <annotation>
+          <documentation>Сведение или документ, полученный из ГИС по запросу</documentation>
+        </annotation>
+      </enumeration>
+    </restriction>
+  </simpleType>
+  <simpleType name="legalForceType">
+    <annotation>
+      <documentation>Возможность проверить подлинность данных, полученных из ГИС (документы, подписанные ЭП ведомства)</documentation>
+    </annotation>
+    <restriction base="string">
+      <enumeration value="true"/>
+      <enumeration value="false"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="receiptDocDateType">
+    <annotation>
+      <documentation>Дата и время получения сведения или документа в формате timestamp</documentation>
+    </annotation>
+    <restriction base="string">
+      <minLength value="13"/>
+      <maxLength value="13"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="validateDateDocType">
+    <annotation>
+      <documentation>Дата и время валидации данных в формате timestamp</documentation>
+    </annotation>
+    <restriction base="string">
+      <minLength value="13"/>
+      <maxLength value="13"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="envType">
+    <restriction base="string">
+      <enumeration value="DEV"/>
+      <enumeration value="UAT"/>
+      <enumeration value="TESIA"/>
+      <enumeration value="TCOD"/>
+      <enumeration value="PROD"/>
+    </restriction>
+  </simpleType>
+  <complexType name="ProofBlockType">
+    <sequence>
+      <element name="status" type="tns:statusType" minOccurs="0">
+        <annotation>
+          <documentation>Статус достоверности сведения или документа организации или индивидуального предпринимателя</documentation>
+        </annotation>
+      </element>
+      <element name="legalForce" type="tns:legalForceType" minOccurs="0">
+        <annotation>
+          <documentation>Возможность проверить подлинность данных, полученных из ГИС (документы, подписанные ЭП ведомства)</documentation>
+        </annotation>
+      </element>
+      <element name="receiptDocDate" type="tns:receiptDocDateType" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Дата и время получения сведения или документа в формате timestamp</documentation>
+        </annotation>
+      </element>
+      <element name="validateDateDoc" type="tns:validateDateDocType" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Дата и время валидации сведения или документа в формате timestamp</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <simpleType name="sysnameType">
+    <restriction base="string">
+      <maxLength value="256"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="expireType">
+    <restriction base="integer">
+      <minInclusive value="1"/>
+      <maxInclusive value="26297460"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="contextType">
+    <restriction base="string"/>
+  </simpleType>
+  <simpleType name="scopeType">
+    <restriction base="string">
+      <maxLength value="256"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="nameType">
+    <restriction base="string">
+      <maxLength value="2000"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="dataType">
+    <annotation>
+      <documentation>Тип найденного по запросу сведения или документа организации или индивидуального предпринимателя</documentation>
+    </annotation>
+    <restriction base="string">
+      <maxLength value="256"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="descriptionType">
+    <restriction base="string">
+      <maxLength value="4000"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="OGRN">
+    <annotation>
+      <documentation>Формат поля  ОГРН - для ЮЛ ОГРН - 13 символов, для ИП ОГРНИП 15 символов</documentation>
+    </annotation>
+    <restriction base="string">
+      <pattern value="\d{13}|\d{15}"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="INN">
+    <annotation>
+      <documentation>Формат ИНН организации 10 символов, ИП - 12 символов</documentation>
+    </annotation>
+    <restriction base="string">
+      <pattern value="\d{10}|\d{12}"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="requiredType">
+    <restriction base="boolean"/>
+  </simpleType>
+  <complexType name="orgDataType">
+    <choice>
+      <element name="INN" type="tns:INN" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Запрос по ИНН</documentation>
+        </annotation>
+      </element>
+      <element name="OGRN" type="tns:OGRN" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Запрос по ОГРН</documentation>
+        </annotation>
+      </element>
+    </choice>
+  </complexType>
+  <complexType name="errorstatusinfoType">
+    <sequence>
+      <element name="Code" type="tns:errorcodeType" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Код ошибки</documentation>
+        </annotation>
+      </element>
+      <element name="Message" type="tns:errormessageType" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Описание ошибки</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="scopesType">
+    <sequence>
+      <element name="scope" type="tns:scopeFullType" minOccurs="1" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Перечень описаний scope - областей доступа в ЕСИА в рамках запроса согласия</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="scopeFullType">
+    <sequence>
+      <element name="sysname" type="tns:sysnameType" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Мнемоника scope</documentation>
+        </annotation>
+      </element>
+      <element name="name" type="tns:nameType" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Наименование scope</documentation>
+        </annotation>
+      </element>
+      <element name="description" type="tns:descriptionType" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Описание scope</documentation>
+        </annotation>
+      </element>
+      <element name="required" type="tns:requiredType" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Обязательность scope в составе выдаваемого согласия</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="Message" abstract="true">
+    <annotation>
+      <documentation>Абстрактный тип сообщения веб-сервиса iD Банк-ФССП</documentation>
+    </annotation>
+    <sequence>
+      <element name="msgID" type="tns:MessageID" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>ID запроса</documentation>
+        </annotation>
+      </element>
+      <element name="msgTimestamp" type="tns:DateTime" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Временная метка сообщения</documentation>
+        </annotation>
+      </element>
+      <element name="version" type="xsd:string" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Версия форматов информационного взаимодействия</documentation>
+        </annotation>
+      </element>
+      <element name="systemID" minOccurs="0">
+        <annotation>
+          <documentation>ID системы - источника сообщения</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="token">
+            <minLength value="1"/>
+            <maxLength value="40"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="dstSystemID" minOccurs="0">
+        <annotation>
+          <documentation>ID системы - получателя сообщения</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="token">
+            <minLength value="1"/>
+            <maxLength value="40"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="msgParameters" minOccurs="0">
+        <annotation>
+          <documentation>Параметры сообщения</documentation>
+        </annotation>
+        <complexType>
+          <sequence>
+            <element name="parameter" type="tns:Parameter" maxOccurs="unbounded"/>
+          </sequence>
+        </complexType>
+      </element>
+      <element name="msgMode" type="token" minOccurs="0">
+        <annotation>
+          <documentation>Режим обработки сообщения</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="Error">
+    <annotation>
+      <documentation>Сообщение об ошибке при выполнения операции</documentation>
+    </annotation>
+    <sequence>
+      <element name="message" type="xsd:string" minOccurs="0">
+        <annotation>
+          <documentation>Сообщение об ошибке</documentation>
+        </annotation>
+      </element>
+      <element name="code" type="xsd:string">
+        <annotation>
+          <documentation>Код ошибки</documentation>
+        </annotation>
+      </element>
+    </sequence>
+    <attribute name="objectID" type="token" use="optional">
+      <annotation>
+        <documentation>Идентификатор объекта</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="ref" type="token" use="optional">
+      <annotation>
+        <documentation>Референс объекта</documentation>
+      </annotation>
+    </attribute>
+  </complexType>
+  <complexType name="Errors">
+    <annotation>
+      <documentation>Контейнер для сообщений об ошибках</documentation>
+    </annotation>
+    <sequence>
+      <element name="Error" type="tns:Error" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Сообщение об ошибке</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="CommonDataFilterItem">
+    <annotation>
+      <documentation>Элемент фильтра сведений</documentation>
+    </annotation>
+    <complexContent>
+      <extension base="tns:Object"/>
+    </complexContent>
+  </complexType>
+  <complexType name="ObjectStatus">
+    <annotation>
+      <documentation>Сведения о статусе объекта</documentation>
+    </annotation>
+    <sequence>
+      <element name="Errors" type="tns:Errors" minOccurs="0">
+        <annotation>
+          <documentation>Ошибки. Контейнер.</documentation>
+        </annotation>
+      </element>
+      <element name="Parameters" minOccurs="0">
+        <annotation>
+          <documentation>Параметры. Контейнер</documentation>
+        </annotation>
+        <complexType>
+          <sequence>
+            <element name="Parameter" type="tns:Parameter" maxOccurs="unbounded">
+              <annotation>
+                <documentation>Параметр</documentation>
+              </annotation>
+            </element>
+          </sequence>
+        </complexType>
+      </element>
+    </sequence>
+    <attribute name="objectID" type="token" use="required">
+      <annotation>
+        <documentation>Идентификатор объекта</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="objectStatus" type="token" use="required">
+      <annotation>
+        <documentation>Статус объекта</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="objectType" type="token" use="optional">
+      <annotation>
+        <documentation>Тип объекта</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="ref" type="token" use="optional">
+      <annotation>
+        <documentation>Референс объекта</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="statusName" type="string" use="optional">
+      <annotation>
+        <documentation>Наименование статуса объекта</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="requestID" type="long" use="optional">
+      <annotation>
+        <documentation>ID документа, принятого от внешнего сервиса для асинхронного запроса</documentation>
+      </annotation>
+    </attribute>
+  </complexType>
+  <complexType name="Object" abstract="false">
+    <annotation>
+      <documentation>Объект</documentation>
+    </annotation>
+    <sequence>
+      <element name="Parameters" minOccurs="0">
+        <annotation>
+          <documentation>Параметры</documentation>
+        </annotation>
+        <complexType>
+          <sequence>
+            <element name="Parameter" type="tns:Parameter" maxOccurs="unbounded">
+              <annotation>
+                <documentation>Параметр</documentation>
+              </annotation>
+            </element>
+          </sequence>
+        </complexType>
+      </element>
+    </sequence>
+    <attribute name="ID" type="token" use="optional">
+      <annotation>
+        <documentation>Идентификатор объекта</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="type" type="token" use="optional">
+      <annotation>
+        <documentation>Тип объекта</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="name" type="string" use="optional">
+      <annotation>
+        <documentation>Наименование объекта</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="ref" type="token" use="optional">
+      <annotation>
+        <documentation>Референс объекта</documentation>
+      </annotation>
+    </attribute>
+  </complexType>
+  <simpleType name="ProcessingMode">
+    <annotation>
+      <documentation>Режим обработки объекта</documentation>
+    </annotation>
+    <restriction base="int">
+      <enumeration value="0">
+        <annotation>
+          <documentation>Автоматический режим</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="1">
+        <annotation>
+          <documentation>Ручной режим</documentation>
+        </annotation>
+      </enumeration>
+    </restriction>
+  </simpleType>
+  <complexType name="Event">
+    <annotation>
+      <documentation>Событие</documentation>
+    </annotation>
+    <complexContent>
+      <extension base="tns:Object">
+        <sequence>
+          <element name="Payload" minOccurs="0">
+            <annotation>
+              <documentation>Сушности, связанные с событием. Контейнер.</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element name="Item" maxOccurs="unbounded">
+                  <annotation>
+                    <documentation>Сушность, связанная с событием. Контейнер.</documentation>
+                  </annotation>
+                  <complexType>
+                    <choice>
+                      <element name="Object" type="tns:Object">
+                        <annotation>
+                          <documentation>Объект, связанный с событием</documentation>
+                        </annotation>
+                      </element>
+                      <element name="Error" type="tns:Error">
+                        <annotation>
+                          <documentation>Ошибка, связанная с событием</documentation>
+                        </annotation>
+                      </element>
+                    </choice>
+                  </complexType>
+                </element>
+              </sequence>
+            </complexType>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="Parameter">
+    <annotation>
+      <documentation>Параметр</documentation>
+    </annotation>
+    <sequence>
+      <element name="name">
+        <annotation>
+          <documentation>Наименование параметра</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="token">
+            <minLength value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="value" type="string">
+        <annotation>
+          <documentation>Значение параметра</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="FioType">
+    <annotation>
+      <documentation>Фамилия, имя, отчество</documentation>
+    </annotation>
+    <sequence>
+      <element name="Surname">
+        <annotation>
+          <documentation>Фамилия</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="150"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="FirstName">
+        <annotation>
+          <documentation>Имя</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="150"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="Patronymic" minOccurs="0">
+        <annotation>
+          <documentation>Отчество</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="150"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+  <simpleType name="Money">
+    <annotation>
+      <documentation>Денежный</documentation>
+    </annotation>
+    <restriction base="xsd:decimal">
+      <totalDigits value="15"/>
+      <fractionDigits value="2"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="CommonDocType">
+    <restriction base="string">
+      <enumeration value="RegistrationCertificate"/>
+      <enumeration value="RegistrationReject"/>
+      <enumeration value="Персона"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="DocType">
+    <restriction base="string">
+      <enumeration value="RegistrationCertificate"/>
+      <enumeration value="RegistrationReject"/>
+      <enumeration value="Персона"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="ModuleType">
+    <annotation>
+      <documentation>Тип модуля</documentation>
+    </annotation>
+    <restriction base="string">
+      <enumeration value="Notary"/>
+    </restriction>
+  </simpleType>
+  <complexType name="IdentificationEx">
+    <annotation>
+      <documentation>ДУЛ</documentation>
+    </annotation>
+    <sequence>
+      <element name="latinLastName" minOccurs="0">
+        <annotation>
+          <documentation>Фамилия (латиницей)</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="100"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="latinFirstName" minOccurs="0">
+        <annotation>
+          <documentation>Имя (латиницей)</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="100"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="Series" minOccurs="0">
+        <annotation>
+          <documentation>Серия ДУЛ</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="32"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="Number">
+        <annotation>
+          <documentation>Номер ДУЛ</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="32"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="DeptCode" minOccurs="0">
+        <annotation>
+          <documentation>Код подразделения</documentation>
+        </annotation>
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="25"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="Issued" type="date" minOccurs="0">
+        <annotation>
+          <documentation>Дата выдачи</documentation>
+        </annotation>
+      </element>
+      <element name="IssuedBy" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Кем выдан</documentation>
+        </annotation>
+      </element>
+      <element name="Issuer" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Кем выдан</documentation>
+        </annotation>
+      </element>
+      <element name="ValidBefore" type="date" minOccurs="0">
+        <annotation>
+          <documentation>Дата окончания срока действия</documentation>
+        </annotation>
+      </element>
+    </sequence>
+    <attribute name="type" type="string" use="required">
+      <annotation>
+        <documentation>Тип ДУЛ</documentation>
+      </annotation>
+    </attribute>
+    <attribute name="name" type="string">
+      <annotation>
+        <documentation>Наименование типа ДУЛ</documentation>
+      </annotation>
+    </attribute>
+  </complexType>
+  <complexType name="Request">
+    <annotation>
+      <documentation>Запрос</documentation>
+    </annotation>
+    <complexContent>
+      <extension base="tns:Message">
+        <sequence>
+          <element name="requestID" type="token" minOccurs="0">
+            <annotation>
+              <documentation>ID запроса</documentation>
+            </annotation>
+          </element>
+          <element name="requestType" type="token" minOccurs="0">
+            <annotation>
+              <documentation>Тип запроса</documentation>
+            </annotation>
+          </element>
+          <element name="requestMode" type="token" minOccurs="0">
+            <annotation>
+              <documentation>Режим запроса</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="Response">
+    <annotation>
+      <documentation>Ответ</documentation>
+    </annotation>
+    <complexContent>
+      <extension base="tns:Message">
+        <sequence>
+          <element name="requestID" type="token" minOccurs="0">
+            <annotation>
+              <documentation>ID запроса</documentation>
+            </annotation>
+          </element>
+          <element name="requestType" type="token" minOccurs="0">
+            <annotation>
+              <documentation>Тип запроса</documentation>
+            </annotation>
+          </element>
+          <element name="requestMode" type="token" minOccurs="0">
+            <annotation>
+              <documentation>Режим запроса</documentation>
+            </annotation>
+          </element>
+          <element name="requestStatus" type="token" minOccurs="0">
+            <annotation>
+              <documentation>Статус обработки запроса</documentation>
+            </annotation>
+          </element>
+          <element name="Errors" type="tns:Errors" minOccurs="0">
+            <annotation>
+              <documentation>Сообщения об ошибках</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="CommonDocument">
+    <annotation>
+      <documentation>Документ</documentation>
+    </annotation>
+    <complexContent>
+      <extension base="tns:Object">
+        <choice>
+          <element name="Charge" type="tns:Charge"/>
+          <element name="PledgeNotification" type="ns2:PledgeNotificationSigned">
+            <annotation>
+              <documentation>Уведомление о залоге движимого имущества</documentation>
+            </annotation>
+          </element>
+          <element name="RegistrationCertificate" type="ns2:RegistrationCertificateSigned">
+            <annotation>
+              <documentation>Свидетельство о регистрации уведомления</documentation>
+            </annotation>
+          </element>
+          <element name="Register" type="esia:AuthorityRequest">
+            <annotation>
+              <documentation>Запрос регистрации учетной записи пользователя в ЕСИА</documentation>
+            </annotation>
+          </element>
+          <element name="Recover" type="esia:AuthorityRequest">
+            <annotation>
+              <documentation>Запрос восстановления доступа к учётной записи пользователя в ЕСИА</documentation>
+            </annotation>
+          </element>
+          <element name="DeleteEsiaAcc" type="esia:AuthorityRequest">
+            <annotation>
+              <documentation>Запрос удаление учётной записи пользователя в ЕСИА</documentation>
+            </annotation>
+          </element>
+          <element name="Confirm" type="esia:AuthorityRequest">
+            <annotation>
+              <documentation>Запрос подтверждения личности гражданина в ЕСИА</documentation>
+            </annotation>
+          </element>
+          <element name="GosServ" type="os:GosServ">
+            <annotation>
+              <documentation>Запрос ГосУслуги</documentation>
+            </annotation>
+          </element>
+          <element name="GosLimit" type="os:GosLimit">
+            <annotation>
+              <documentation>Запрос лимитов</documentation>
+            </annotation>
+          </element>
+          <element name="RegisterNBP" type="esia:RegisterNBPType">
+            <annotation>
+              <documentation>Пакет запросов регистрации в ЕБС</documentation>
+            </annotation>
+          </element>
+          <element name="Персона" type="cik:Персона">
+            <annotation>
+              <documentation>Запрос ЦИК</documentation>
+            </annotation>
+          </element>
+          <element name="RegisterBySimplified" type="esia:AuthorityRequest">
+            <annotation>
+              <documentation>Запрос подтверждения учётной записи в ЕСИА, созданной на основе существующей упрощённой</documentation>
+            </annotation>
+          </element>
+          <element name="ChangeEsiaAcc" type="esia:AuthorityRequest">
+            <annotation>
+              <documentation>Изменение учётной записи пользователя в ЕСИА</documentation>
+            </annotation>
+          </element>
+          <element name="PFR_ILS" type="tns:PFR_ILS">
+            <annotation>
+              <documentation>Сведения о состоянии ИЛС</documentation>
+            </annotation>
+          </element>
+          <element name="SBP" type="tns:SBP">
+            <annotation>
+              <documentation>Запросы в СБП</documentation>
+            </annotation>
+          </element>
+          <element name="Permissions" type="tns:Permissions">
+            <annotation>
+              <documentation>Согласия ЕСИА</documentation>
+            </annotation>
+          </element>
+          <element name="BinaryDocument" maxOccurs="unbounded">
+            <annotation>
+              <documentation>Двоичный документ</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="tns:Object">
+                  <sequence>
+                    <element name="BLOB" type="base64Binary"/>
+                  </sequence>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element name="Result" maxOccurs="unbounded">
+            <annotation>
+              <documentation>Результат</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="tns:Object">
+                  <sequence>
+                    <element name="Result" type="string"/>
+                  </sequence>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element name="BPInheritance">
+            <annotation>
+              <documentation>Наследство банковских продуктов</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element name="PersonInfo">
+                  <annotation>
+                    <documentation>Сведения об ФЛ наследнике</documentation>
+                  </annotation>
+                  <complexType>
+                    <attribute name="Snils" type="string">
+                      <annotation>
+                        <documentation>СНИЛС</documentation>
+                      </annotation>
+                    </attribute>
+                    <attribute name="Birthdate">
+                      <annotation>
+                        <documentation>Дата рождения</documentation>
+                      </annotation>
+                      <simpleType>
+                        <restriction base="date">
+                          <minInclusive value="1900-01-01 "/>
+                          <maxInclusive value="2100-01-01 "/>
+                        </restriction>
+                      </simpleType>
+                    </attribute>
+                    <attribute name="Oid" type="string">
+                      <annotation>
+                        <documentation>Идентификатор учетной записи пользователя</documentation>
+                      </annotation>
+                    </attribute>
+                  </complexType>
+                </element>
+                <element name="BankInfo" minOccurs="0">
+                  <annotation>
+                    <documentation>Сведения о банке-получателе сведений</documentation>
+                  </annotation>
+                  <complexType>
+                    <attribute name="OGRN">
+                      <annotation>
+                        <documentation>ОГРН банка</documentation>
+                      </annotation>
+                      <simpleType>
+                        <restriction base="string">
+                          <length value="13"/>
+                        </restriction>
+                      </simpleType>
+                    </attribute>
+                    <attribute name="Bankname">
+                      <annotation>
+                        <documentation>Наименование банка</documentation>
+                      </annotation>
+                      <simpleType>
+                        <restriction base="string">
+                          <maxLength value="128"/>
+                          <minLength value="3"/>
+                        </restriction>
+                      </simpleType>
+                    </attribute>
+                  </complexType>
+                </element>
+              </sequence>
+            </complexType>
+          </element>
+        </choice>
+        <attribute name="customerID" type="token" use="optional">
+          <annotation>
+            <documentation>Идентификатор клиента</documentation>
+          </annotation>
+        </attribute>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="ContactInfo">
+    <annotation>
+      <documentation>Контактная информация</documentation>
+    </annotation>
+    <sequence>
+      <element name="email" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Адрес электронной почты</documentation>
+        </annotation>
+      </element>
+      <element name="mobile" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Номер мобильного телефона</documentation>
+        </annotation>
+      </element>
+      <element name="address" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Адрес</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="OMSEx">
+    <annotation>
+      <documentation>Информация о полисе ФОМС</documentation>
+    </annotation>
+    <simpleContent>
+      <extension base="string">
+        <attribute name="type" type="string" use="required">
+          <annotation>
+            <documentation>Тип полиса ФОМС</documentation>
+          </annotation>
+        </attribute>
+      </extension>
+    </simpleContent>
+  </complexType>
+  <complexType name="PFR_ILS">
+    <annotation>
+      <documentation>Сведения о состоянии ИЛС</documentation>
+    </annotation>
+    <sequence>
+      <element name="IlsFile" type="tns:BinaryResult" maxOccurs="2">
+        <annotation>
+          <documentation>Файл со сведениями о состоянии ИЛС</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="BinaryResult">
+    <annotation>
+      <documentation>Ответ в двоичном формате</documentation>
+    </annotation>
+    <sequence>
+      <element name="BinaryFile" type="base64Binary">
+        <annotation>
+          <documentation>Файл ответа</documentation>
+        </annotation>
+      </element>
+    </sequence>
+    <attribute name="type" type="string" use="optional">
+      <annotation>
+        <documentation>Тип файла</documentation>
+      </annotation>
+    </attribute>
+  </complexType>
+  <complexType name="SBP">
+    <annotation>
+      <documentation>Сведения о состоянии ИЛС</documentation>
+    </annotation>
+    <choice>
+      <element name="UL_Register" type="tns:UL_Register">
+        <annotation>
+          <documentation>Запрос регистрации ЮЛ</documentation>
+        </annotation>
+      </element>
+      <element name="Acc_Register" type="tns:Acc_Register">
+        <annotation>
+          <documentation>Запрос регистрации расчетного счета ЮЛ</documentation>
+        </annotation>
+      </element>
+      <element name="TSP_Register" type="tns:TSP_Register">
+        <annotation>
+          <documentation>Запрос регистрации ТСП</documentation>
+        </annotation>
+      </element>
+      <element name="QR_Register" type="tns:QR_Register">
+        <annotation>
+          <documentation>Запрос регистрации QR-кода</documentation>
+        </annotation>
+      </element>
+      <element name="QR_Payload" type="tns:QR_Payload">
+        <annotation>
+          <documentation>Запрос payload QR-кода</documentation>
+        </annotation>
+      </element>
+      <element name="QR_Status" type="tns:QR_Status">
+        <annotation>
+          <documentation>Запрос статуса операций по QR-кодам</documentation>
+        </annotation>
+      </element>
+      <element name="QR_Data" type="tns:QR_Data">
+        <annotation>
+          <documentation>Запрос данных QR кода и Merchant по qrcId</documentation>
+        </annotation>
+      </element>
+      <element name="TSP_Info" type="tns:TSP_Info">
+        <annotation>
+          <documentation>Запрос данных ТСП</documentation>
+        </annotation>
+      </element>
+    </choice>
+  </complexType>
+  <complexType name="UL_Register">
+    <annotation>
+      <documentation>Запрос регистрации ЮЛ</documentation>
+    </annotation>
+    <sequence>
+      <!--<element name="Name" type="string">
+				<annotation>
+					<documentation>Полное наименование юридического лица</documentation>
+				</annotation>
+			</element>
+			<element name="Type" type="string">
+				<annotation>
+					<documentation>Организационно-правовая форма юридического лица</documentation>
+				</annotation>
+			</element>
+			<element name="INN" type="string">
+				<annotation>
+					<documentation>ИНН</documentation>
+				</annotation>
+			</element>
+			<element name="KPP" type="string" minOccurs="0">
+				<annotation>
+					<documentation>КПП</documentation>
+				</annotation>
+			</element>-->
+      <element name="OGRN" type="string">
+        <annotation>
+          <documentation>ОГРН</documentation>
+        </annotation>
+      </element>
+      <!--<element name="CountryCode" type="string">
+				<annotation>
+					<documentation>Код страны-регистрации</documentation>
+				</annotation>
+			</element>
+			<element name="RegionCode" type="string">
+				<annotation>
+					<documentation>Код региона-регистрации</documentation>
+				</annotation>
+			</element>
+			<element name="City" type="string">
+				<annotation>
+					<documentation>Город</documentation>
+				</annotation>
+			</element>
+			<element name="PostalCode" type="string">
+				<annotation>
+					<documentation>Индекс</documentation>
+				</annotation>
+			</element>
+			<element name="Address" type="string">
+				<annotation>
+					<documentation>Юридический адрес</documentation>
+				</annotation>
+			</element>-->
+    </sequence>
+  </complexType>
+  <complexType name="Acc_Register">
+    <annotation>
+      <documentation>Запрос регистрации ЮЛ</documentation>
+    </annotation>
+    <sequence>
+      <element name="UL_Id" type="string">
+        <annotation>
+          <documentation>Идентификатор ЮЛ</documentation>
+        </annotation>
+      </element>
+      <element name="Account" type="string">
+        <annotation>
+          <documentation>Счет юридического лица</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="TSP_Register">
+    <annotation>
+      <documentation>Запрос регистрации ТСП</documentation>
+    </annotation>
+    <sequence>
+      <element name="UL_Id" type="string">
+        <annotation>
+          <documentation>Идентификатор ЮЛ</documentation>
+        </annotation>
+      </element>
+      <element name="TSP_Name" type="string">
+        <annotation>
+          <documentation>Название ТСП</documentation>
+        </annotation>
+      </element>
+      <element name="MCC" type="string">
+        <annotation>
+          <documentation>MCC код</documentation>
+        </annotation>
+      </element>
+      <element name="CountryCode" type="string">
+        <annotation>
+          <documentation>Код страны-регистрации</documentation>
+        </annotation>
+      </element>
+      <element name="RegionCode" type="string">
+        <annotation>
+          <documentation>Код региона-регистрации</documentation>
+        </annotation>
+      </element>
+      <element name="City" type="string">
+        <annotation>
+          <documentation>Город</documentation>
+        </annotation>
+      </element>
+      <element name="PostalCode" type="string">
+        <annotation>
+          <documentation>Индекс</documentation>
+        </annotation>
+      </element>
+      <element name="Address" type="string">
+        <annotation>
+          <documentation>Юридический адрес</documentation>
+        </annotation>
+      </element>
+      <element name="Contact_Phone" type="string">
+        <annotation>
+          <documentation>Контактный номер телефона ТСП</documentation>
+        </annotation>
+      </element>
+      <element name="Capabilities" type="tns:Capabilities" minOccurs="0">
+        <annotation>
+          <documentation>Возможности ТСП по взаимодействию с покупателем</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <simpleType name="Capabilities">
+    <annotation>
+      <documentation>Возможности ТСП по взаимодействию с покупателем</documentation>
+    </annotation>
+    <restriction base="string">
+      <enumeration value="QRStat">
+        <annotation>
+          <documentation>Только QR-наклейка</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="QRDyn">
+        <annotation>
+          <documentation>Только QR на кассе</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="QRStatDyn">
+        <annotation>
+          <documentation>QR-наклейка и QR на кассе</documentation>
+        </annotation>
+      </enumeration>
+    </restriction>
+  </simpleType>
+  <complexType name="QR_Register">
+    <annotation>
+      <documentation>Запрос регистрации QR-кода</documentation>
+    </annotation>
+    <sequence>
+      <element name="UL_Id" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Идентификатор ЮЛ</documentation>
+        </annotation>
+      </element>
+      <element name="Account" type="string">
+        <annotation>
+          <documentation>Счет юридического лица</documentation>
+        </annotation>
+      </element>
+      <element name="MerchantId" type="string">
+        <annotation>
+          <documentation>Идентификатор ТСП</documentation>
+        </annotation>
+      </element>
+      <element name="Amount" type="int" minOccurs="0">
+        <annotation>
+          <documentation>Сумма (в копейках)</documentation>
+        </annotation>
+      </element>
+      <element name="QrTtl" type="int" minOccurs="0">
+        <annotation>
+          <documentation>Период использования QR-кода</documentation>
+        </annotation>
+      </element>
+      <element name="PaymentPurpose" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Дополнительная информация</documentation>
+        </annotation>
+      </element>
+      <element name="QrcType" type="tns:QrcType">
+        <annotation>
+          <documentation>Тип QR кода</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <simpleType name="QrcType">
+    <annotation>
+      <documentation>Тип QR кода</documentation>
+    </annotation>
+    <restriction base="string">
+      <enumeration value="QRStat">
+        <annotation>
+          <documentation>Только QR-наклейка</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="QRDyn">
+        <annotation>
+          <documentation>Только QR на кассе</documentation>
+        </annotation>
+      </enumeration>
+    </restriction>
+  </simpleType>
+  <complexType name="QR_Payload">
+    <annotation>
+      <documentation>Запрос payload QR-кода</documentation>
+    </annotation>
+    <sequence>
+      <element name="qrcId" type="string">
+        <annotation>
+          <documentation>Идентификатор зарегистрированного QR кода</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="QR_Data">
+    <annotation>
+      <documentation>Запрос данных QR кода и Merchant по qrcId</documentation>
+    </annotation>
+    <sequence>
+      <element name="qrcId" type="string">
+        <annotation>
+          <documentation>Идентификатор зарегистрированного QR кода</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="TSP_Info">
+    <annotation>
+      <documentation>Запрос данных ТСП</documentation>
+    </annotation>
+    <sequence>
+      <element name="TSP_Id" type="string">
+        <annotation>
+          <documentation>Идентификатор ТСП</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="QR_Status">
+    <annotation>
+      <documentation>Запрос статуса операций по QR-кодам</documentation>
+    </annotation>
+    <sequence>
+      <element name="Qr_id" type="string" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Идентификатор QR кода</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="Charge">
+    <annotation>
+      <documentation>Начисление</documentation>
+    </annotation>
+    <complexContent>
+      <extension base="tns:Object">
+        <sequence>
+          <element name="Order" minOccurs="0">
+            <annotation>
+              <documentation>Сведения о заказе</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element name="Description" type="string" minOccurs="0">
+                  <annotation>
+                    <documentation>Описание заказа</documentation>
+                  </annotation>
+                </element>
+                <element name="Sum" type="long" minOccurs="0">
+                  <annotation>
+                    <documentation>Полная сумма</documentation>
+                  </annotation>
+                </element>
+                <element name="FeesAmount" type="long" minOccurs="0">
+                  <annotation>
+                    <documentation>Сумма комиссий</documentation>
+                  </annotation>
+                </element>
+              </sequence>
+              <attribute name="ID" type="token">
+                <annotation>
+                  <documentation>Идентификатор заказа</documentation>
+                </annotation>
+              </attribute>
+            </complexType>
+          </element>
+          <element name="Agents" minOccurs="0">
+            <annotation>
+              <documentation>Сведения об агентах/агрегаторах/ПС</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element name="Agent" maxOccurs="unbounded">
+                  <complexType>
+                    <complexContent>
+                      <extension base="tns:Object">
+                        <attribute name="orderID" type="token">
+                          <annotation>
+                            <documentation>Идентификатор заказа</documentation>
+                          </annotation>
+                        </attribute>
+                        <attribute name="fee" type="long">
+                          <annotation>
+                            <documentation>Комиссия</documentation>
+                          </annotation>
+                        </attribute>
+                      </extension>
+                    </complexContent>
+                  </complexType>
+                </element>
+              </sequence>
+            </complexType>
+          </element>
+          <element name="Customer" minOccurs="0">
+            <annotation>
+              <documentation>Сведения о клиенте</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element name="Name" type="string" minOccurs="0">
+                  <annotation>
+                    <documentation>Наименование клиента</documentation>
+                  </annotation>
+                </element>
+                <element name="Phone" type="string" minOccurs="0">
+                  <annotation>
+                    <documentation>Номер телефона</documentation>
+                  </annotation>
+                </element>
+                <element name="Email" type="string" minOccurs="0">
+                  <annotation>
+                    <documentation>Адрес e-mail</documentation>
+                  </annotation>
+                </element>
+                <element name="Identification" minOccurs="0">
+                  <annotation>
+                    <documentation>Идентификаторы</documentation>
+                  </annotation>
+                  <complexType>
+                    <sequence>
+                      <element ref="tns:id" maxOccurs="unbounded"/>
+                    </sequence>
+                  </complexType>
+                </element>
+              </sequence>
+            </complexType>
+          </element>
+          <element ref="ed:ED101"/>
+        </sequence>
+        <attribute name="version" type="string">
+          <annotation>
+            <documentation>Версия формата</documentation>
+          </annotation>
+        </attribute>
+        <attribute name="status" type="token">
+          <annotation>
+            <documentation>Статус</documentation>
+          </annotation>
+        </attribute>
+        <attribute name="validFrom" type="dateTime">
+          <annotation>
+            <documentation>Действует с</documentation>
+          </annotation>
+        </attribute>
+        <attribute name="validTo" type="dateTime">
+          <annotation>
+            <documentation>Действует по</documentation>
+          </annotation>
+        </attribute>
+        <attribute name="paid" type="dateTime">
+          <annotation>
+            <documentation>Дата оплаты</documentation>
+          </annotation>
+        </attribute>
+        <attribute name="cancelled" type="dateTime">
+          <annotation>
+            <documentation>Дата отмены</documentation>
+          </annotation>
+        </attribute>
+        <attribute name="amountPaid" type="long">
+          <annotation>
+            <documentation>Ранее уплаченная сумма</documentation>
+          </annotation>
+        </attribute>
+        <attribute name="year" type="int">
+          <annotation>
+            <documentation>Год</documentation>
+          </annotation>
+        </attribute>
+        <attribute name="month" type="int">
+          <annotation>
+            <documentation>Месяц</documentation>
+          </annotation>
+        </attribute>
+      </extension>
+    </complexContent>
+  </complexType>
+  <element name="id">
+    <annotation>
+      <documentation>Идентификатор</documentation>
+    </annotation>
+    <complexType>
+      <simpleContent>
+        <extension base="string">
+          <attribute name="type" type="string">
+            <annotation>
+              <documentation>Код типа идентификатора</documentation>
+            </annotation>
+          </attribute>
+          <attribute name="name" type="string">
+            <annotation>
+              <documentation>Наименование типа идентификатора</documentation>
+            </annotation>
+          </attribute>
+        </extension>
+      </simpleContent>
+    </complexType>
+  </element>
+  <complexType name="Permissions">
+    <annotation>
+      <documentation>Согласия ЕСИА</documentation>
+    </annotation>
+    <choice>
+      <element name="ClaimPersonPermissions" type="tns:ClaimPersonPermissions">
+        <annotation>
+          <documentation>Запрос согласия пользователя</documentation>
+        </annotation>
+      </element>
+      <element name="IssuedPermissions" type="tns:IssuedPermissions">
+        <annotation>
+          <documentation>Запрос перечня согласий пользователя</documentation>
+        </annotation>
+      </element>
+      <element name="ReceivePersonalData" type="tns:ReceivePersonalData">
+        <annotation>
+          <documentation>Запрос персональных данных пользователя</documentation>
+        </annotation>
+      </element>
+      <element name="PermissionNotification" type="tns:PermissionNotification">
+        <annotation>
+          <documentation>Уведомление о событии платформы согласий ЕСИА</documentation>
+        </annotation>
+      </element>
+      <element name="DataChange" type="tns:DataChange">
+        <annotation>
+          <documentation>Извещение об изменении в УЗ пользователя ЕСИА</documentation>
+        </annotation>
+      </element>
+      <element name="IssuedPermissionDataResponse" type="tns:IssuedPermissionDataResponse">
+        <annotation>
+          <documentation>Ответ на Запрос перечня согласий пользователя ЕСИА</documentation>
+        </annotation>
+      </element>
+      <element name="ReceivePersonalDataResponse" type="tns:ReceivePersonalDataResponse">
+        <annotation>
+          <documentation>Запрос персональных данных пользователя ЕСИА</documentation>
+        </annotation>
+      </element>
+      <element name="ClaimOrgGrantRequest">
+        <annotation>
+          <documentation>Запрос согласий на получение данных организаций и индивидуальных предпринимателей ЕСИА</documentation>
+        </annotation>
+        <complexType>
+          <sequence>
+            <element name="RoutingCode" type="tns:envType">
+              <annotation>
+                <documentation>Код маршрутизации на cреду ЕСИА</documentation>
+              </annotation>
+            </element>
+            <element name="objectOgrn" type="tns:ogrnOrgType">
+              <annotation>
+                <documentation>ОГРН организации, запрашивающей согласие организации ЕСИА</documentation>
+              </annotation>
+            </element>
+            <element name="subjectOrgData">
+              <annotation>
+                <documentation>Данные организации в ЕСИА, у которой запрашивается согласие</documentation>
+              </annotation>
+              <complexType>
+                <choice>
+                  <element name="INN" type="tns:orgInnType">
+                    <annotation>
+                      <documentation>ИНН организации или индивидуального предпринимателя</documentation>
+                    </annotation>
+                  </element>
+                  <element name="OGRN" type="tns:ogrnType">
+                    <annotation>
+                      <documentation>ОГРН организации или ОГРНИП индивидуального предпринимателя</documentation>
+                    </annotation>
+                  </element>
+                </choice>
+              </complexType>
+            </element>
+            <element name="ClaimOrgGrantData" type="tns:ClaimOrgGrantDataType" maxOccurs="unbounded">
+              <annotation>
+                <documentation>Атрибутивный состав запрашиваемого согласия</documentation>
+              </annotation>
+            </element>
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ReceivingOrgDocRequest">
+        <annotation>
+          <documentation>Предоставление данных организаций и индивидуальных предпринимателей, зарегистрированных в ЕСИА</documentation>
+        </annotation>
+        <complexType>
+          <sequence>
+            <element name="dataType" type="tns:dataType"/>
+            <element name="orgData" type="tns:orgDataType"/>
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ReceivingOrgDocResponse">
+        <complexType>
+          <sequence>
+            <element name="statusResponse" type="tns:statusResponseType"/>
+            <element name="errorStatusInfo" type="tns:errorstatusinfoType" minOccurs="0"/>
+            <element name="oid" type="tns:orgOidType" minOccurs="0"/>
+            <element name="dataType" type="tns:dataType" minOccurs="0"/>
+            <element name="ProofBlock" type="tns:ProofBlockType" minOccurs="0"/>
+          </sequence>
+        </complexType>
+      </element>
+      <element name="InformPersonPermissions" type="tns:InformPersonPermissions">
+        <annotation>
+          <documentation>Передача информации о согласиях</documentation>
+        </annotation>
+      </element>
+      <element name="PKSnotifyData">
+        <annotation>
+          <documentation>Уведомление об отзыве согласия</documentation>
+        </annotation>
+        <complexType>
+          <sequence>
+            <element name="personOid" type="xsd:integer">
+              <annotation>
+                <documentation>Идентификатор учётной записи пользователя ЕСИА</documentation>
+              </annotation>
+            </element>
+            <element name="permissionId" type="string">
+              <annotation>
+                <documentation>Идентификатор согласия в реестре согласий</documentation>
+              </annotation>
+            </element>
+            <element name="externalPermissionId" type="string">
+              <annotation>
+                <documentation>Идентификатор согласия на стороне организации передающей данные</documentation>
+              </annotation>
+            </element>
+            <element name="timeReceived" type="dateTime">
+              <annotation>
+                <documentation>Дата получения уведомления</documentation>
+              </annotation>
+            </element>
+          </sequence>
+        </complexType>
+      </element>
+    </choice>
+  </complexType>
+  <complexType name="ClaimPersonPermissions">
+    <annotation>
+      <documentation>Запрос согласия пользователя</documentation>
+    </annotation>
+    <sequence>
+      <element name="OGRN" type="string">
+        <annotation>
+          <documentation>ОГРН запрашивающей организации</documentation>
+        </annotation>
+      </element>
+      <element name="personOid" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Внешний идентификатор пользователя ЕСИА</documentation>
+        </annotation>
+      </element>
+      <element name="snils" type="string" minOccurs="0">
+        <annotation>
+          <documentation>СНИЛС гражданина</documentation>
+        </annotation>
+      </element>
+      <element name="FIO" type="tns:FioType" minOccurs="0">
+        <annotation>
+          <documentation>Данные о ФИО гражданина</documentation>
+        </annotation>
+      </element>
+      <element name="Identification" type="tns:IdentificationEx" minOccurs="0">
+        <annotation>
+          <documentation>Сведения о ДУЛ</documentation>
+        </annotation>
+      </element>
+      <element name="Permission" type="tns:Permission" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Запрашиваемое согласие</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="IssuedPermissions">
+    <annotation>
+      <documentation>Запрос перечня согласий пользователя</documentation>
+    </annotation>
+    <sequence>
+      <element name="status" type="tns:IssuedPermissionsStatus" minOccurs="0">
+        <annotation>
+          <documentation>Статус согласия в реестре</documentation>
+        </annotation>
+      </element>
+      <element name="snils" type="string" minOccurs="0">
+        <annotation>
+          <documentation>СНИЛС гражданина</documentation>
+        </annotation>
+      </element>
+      <element name="FIO" type="tns:FioType">
+        <annotation>
+          <documentation>Данные о ФИО гражданина</documentation>
+        </annotation>
+      </element>
+      <element name="Identification" type="tns:IdentificationEx" minOccurs="0">
+        <annotation>
+          <documentation>Сведения о ДУЛ</documentation>
+        </annotation>
+      </element>
+      <element name="personOid" minOccurs="0">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="75"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="ReceivePersonalData">
+    <annotation>
+      <documentation>Запрос персональных данных пользователя</documentation>
+    </annotation>
+    <sequence>
+      <choice>
+        <element name="snils" type="string">
+          <annotation>
+            <documentation>СНИЛС гражданина</documentation>
+          </annotation>
+        </element>
+        <element name="oid" type="string">
+          <annotation>
+            <documentation>Идентификатор учетной записи пользователя</documentation>
+          </annotation>
+        </element>
+        <element name="inn" type="string">
+          <annotation>
+            <documentation>ИНН пользователя</documentation>
+          </annotation>
+        </element>
+        <sequence>
+          <element name="personFullName" type="tns:FioType">
+            <annotation>
+              <documentation>ФИО</documentation>
+            </annotation>
+          </element>
+          <element name="personDocument" type="tns:IdentificationEx"/>
+        </sequence>
+      </choice>
+      <element name="dataType" type="string">
+        <annotation>
+          <documentation>Код типа запрашиваемых персональных данных пользователя</documentation>
+        </annotation>
+      </element>
+      <element name="idPermission" type="integer">
+        <annotation>
+          <documentation>Идентификатор согласия в реестре согласий</documentation>
+        </annotation>
+      </element>
+      <element name="forced" type="boolean" minOccurs="0">
+        <annotation>
+          <documentation>Признак принудительного  запроса сведения в ведомстве</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="Permission">
+    <annotation>
+      <documentation>Запрашиваемое согласие</documentation>
+    </annotation>
+    <sequence>
+      <element name="sysname" type="string">
+        <annotation>
+          <documentation>Мнемоника согласия</documentation>
+        </annotation>
+      </element>
+      <element name="expire" type="int" minOccurs="0">
+        <annotation>
+          <documentation>Cрок действия согласия (в минутах)</documentation>
+        </annotation>
+      </element>
+      <element name="responsibleObject" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Сотрудник организации осуществляющий обработку данных</documentation>
+        </annotation>
+      </element>
+      <element name="sessionId">
+        <simpleType>
+          <annotation>
+            <documentation>Идентификатор сессии</documentation>
+          </annotation>
+          <restriction base="string">
+            <maxLength value="256"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="scope" type="string" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Название набора данных</documentation>
+        </annotation>
+      </element>
+      <element name="purpose" type="string" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Мнемоника цели</documentation>
+        </annotation>
+      </element>
+      <element name="action" type="string" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Мнемоника действий</documentation>
+        </annotation>
+      </element>
+      <element name="site" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Перечень информационных ресурсов оператора для распространения данных пользователя в рамках согласия</documentation>
+        </annotation>
+        <complexType>
+          <sequence>
+            <element name="url">
+              <simpleType>
+                <restriction base="string">
+                  <maxLength value="256"/>
+                </restriction>
+              </simpleType>
+            </element>
+            <element name="description" minOccurs="0">
+              <simpleType>
+                <restriction base="string">
+                  <maxLength value="4000"/>
+                </restriction>
+              </simpleType>
+            </element>
+            <element name="require" type="boolean" minOccurs="0"/>
+          </sequence>
+        </complexType>
+      </element>
+      <element name="term" minOccurs="0" maxOccurs="unbounded">
+        <complexType>
+          <sequence>
+            <element name="sysname">
+              <simpleType>
+                <restriction base="string">
+                  <maxLength value="256"/>
+                </restriction>
+              </simpleType>
+            </element>
+            <element name="require" type="boolean" minOccurs="0"/>
+            <element name="requireReason" minOccurs="0">
+              <simpleType>
+                <restriction base="string">
+                  <maxLength value="512"/>
+                </restriction>
+              </simpleType>
+            </element>
+          </sequence>
+        </complexType>
+      </element>
+    </sequence>
+  </complexType>
+  <simpleType name="IssuedPermissionsStatus">
+    <annotation>
+      <documentation>Статус согласия в реестре</documentation>
+    </annotation>
+    <restriction base="int">
+      <enumeration value="0">
+        <annotation>
+          <documentation>Выданное согласие</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="1">
+        <annotation>
+          <documentation>Запрошенное согласие</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="2">
+        <annotation>
+          <documentation>Отозванное согласие</documentation>
+        </annotation>
+      </enumeration>
+    </restriction>
+  </simpleType>
+  <complexType name="PermissionNotification">
+    <annotation>
+      <documentation>Запрос персональных данных пользователя</documentation>
+    </annotation>
+    <sequence>
+      <element name="opType" type="string">
+        <annotation>
+          <documentation>Код события платформы согласий</documentation>
+        </annotation>
+      </element>
+      <element name="oid" type="string">
+        <annotation>
+          <documentation>Идентификатор учетной записи пользователя</documentation>
+        </annotation>
+      </element>
+      <element name="sessionId" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Идентификатор сессии</documentation>
+        </annotation>
+      </element>
+      <element name="issPrmId" type="string">
+        <annotation>
+          <documentation>Идентификатор согласия в реестре согласий</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="DataChange">
+    <annotation>
+      <documentation>Извещение об изменении в УЗ пользователя ЕСИА</documentation>
+    </annotation>
+    <sequence>
+      <element name="personalDataCategory" type="string">
+        <annotation>
+          <documentation>Код типа запрашиваемых персональных данных пользователя</documentation>
+        </annotation>
+      </element>
+      <element name="snils" type="string">
+        <annotation>
+          <documentation>СНИЛС пользователя</documentation>
+        </annotation>
+      </element>
+      <element name="oid" type="string">
+        <annotation>
+          <documentation>Идентификатор учетной записи пользователя</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="IssuedPermissionDataResponse">
+    <annotation>
+      <documentation>Ответ на Запрос перечня согласий пользователя ЕСИА</documentation>
+    </annotation>
+    <sequence>
+      <element name="status" type="string">
+        <annotation>
+          <documentation>Статус выполнения операции</documentation>
+        </annotation>
+      </element>
+      <element name="IssuedPermission" type="tns:IssuedPermission" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Выданное согласие</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="IssuedPermission">
+    <annotation>
+      <documentation>Выданное согласие в рамках ответа на запрос перечня согласий пользователя ЕСИА</documentation>
+    </annotation>
+    <sequence>
+      <element name="id" type="integer">
+        <annotation>
+          <documentation>Идентификатор согласия в реестре</documentation>
+        </annotation>
+      </element>
+      <element name="personId" type="integer">
+        <annotation>
+          <documentation>Идентификатор учётной записи пользователя</documentation>
+        </annotation>
+      </element>
+      <element name="orgId" type="integer">
+        <annotation>
+          <documentation>Идентификатор организации, получившей согласие</documentation>
+        </annotation>
+      </element>
+      <element name="permissionId" type="integer">
+        <annotation>
+          <documentation>Идентификатор типа выданного согласия</documentation>
+        </annotation>
+      </element>
+      <element name="sysname" type="string">
+        <annotation>
+          <documentation>Мнемоника типа согласия</documentation>
+        </annotation>
+      </element>
+      <element name="name" type="string">
+        <annotation>
+          <documentation>Наименование типа выданного согласия</documentation>
+        </annotation>
+      </element>
+      <element name="description" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Описание типа выданного согласия</documentation>
+        </annotation>
+      </element>
+      <element name="extContext" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Дополнительный контекст</documentation>
+        </annotation>
+      </element>
+      <element name="orgShortName" type="string">
+        <annotation>
+          <documentation>Наименование организации, получившей согласие</documentation>
+        </annotation>
+      </element>
+      <element name="ogrn" type="string">
+        <annotation>
+          <documentation>ОГРН организации, получившей согласие</documentation>
+        </annotation>
+      </element>
+      <element name="orgAddress" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Адрес организации (юридический), получившей согласие</documentation>
+        </annotation>
+      </element>
+      <element name="responsibleObject" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Сотрудник организации осуществляющий обработку данных</documentation>
+        </annotation>
+      </element>
+      <element name="expired" type="long" minOccurs="0">
+        <annotation>
+          <documentation>Cрок действия запрошенного согласия, ожидающего утверждения пользователем (в минутах)</documentation>
+        </annotation>
+      </element>
+      <element name="issuedOn" type="dateTime" minOccurs="0">
+        <annotation>
+          <documentation>Дата и время выдачи согласия</documentation>
+        </annotation>
+      </element>
+      <element name="expiredOn" type="dateTime" minOccurs="0">
+        <annotation>
+          <documentation>Дата/время истечения срока действия согласия</documentation>
+        </annotation>
+      </element>
+      <element name="sessionId" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Идентификатор сессии</documentation>
+        </annotation>
+      </element>
+      <element name="status" type="string">
+        <annotation>
+          <documentation>Статус согласия</documentation>
+        </annotation>
+      </element>
+      <element name="createdOn" type="dateTime">
+        <annotation>
+          <documentation>Дата/время поступления запроса согласия</documentation>
+        </annotation>
+      </element>
+      <element name="scope" type="tns:PermissionScope" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Набор данных</documentation>
+        </annotation>
+      </element>
+      <element name="purpose" type="string" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Мнемоника цели</documentation>
+        </annotation>
+      </element>
+      <element name="action" type="string" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Мнемоника действия</documentation>
+        </annotation>
+      </element>
+      <element name="site" type="tns:siteType" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Перечень информационных ресурсов оператора для распространения данных пользователя в рамках согласия</documentation>
+        </annotation>
+      </element>
+      <element name="term" type="tns:termType" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Перечень условий (в виде мнемоник) обработки данных оператором в рамках запрошенного/выданного согласия</documentation>
+        </annotation>
+      </element>
+      <element name="forbidden" type="tns:forbiddenType" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Перечень запретов пользователя на действия с данными третьими лицами</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="PermissionScope">
+    <annotation>
+      <documentation>Набор данных</documentation>
+    </annotation>
+    <sequence>
+      <element name="sysname" type="string">
+        <annotation>
+          <documentation>Название набора данных</documentation>
+        </annotation>
+      </element>
+      <element name="name" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Наименование</documentation>
+        </annotation>
+      </element>
+      <element name="description" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Описание</documentation>
+        </annotation>
+      </element>
+      <element name="required" type="boolean" minOccurs="0">
+        <annotation>
+          <documentation>Обязательность</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="ReceivePersonalDataResponse">
+    <annotation>
+      <documentation>Запрос персональных данных пользователя ЕСИА</documentation>
+    </annotation>
+    <sequence>
+      <element name="dataType" type="string">
+        <annotation>
+          <documentation>Код типа персональных данных пользователя</documentation>
+        </annotation>
+      </element>
+      <element name="ProofStatus" type="string" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Сведения о достоверности персональных данных пользователя</documentation>
+        </annotation>
+      </element>
+      <element name="PersonalDataEntry" type="anyType" minOccurs="0">
+        <annotation>
+          <documentation>Описание</documentation>
+        </annotation>
+      </element>
+      <element name="required" type="boolean" minOccurs="0">
+        <annotation>
+          <documentation>Обязательность</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="siteType">
+    <sequence>
+      <element name="url" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>https-адрес информационного ресурса оператора для расспространения ПД</documentation>
+        </annotation>
+      </element>
+      <element name="description" type="string" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Описание</documentation>
+        </annotation>
+      </element>
+      <element name="require" type="boolean" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Признак действия</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="termType">
+    <sequence>
+      <element name="sysname" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Мнемоника условия обработки данных</documentation>
+        </annotation>
+      </element>
+      <element name="require" type="boolean" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Признак обязательного условия</documentation>
+        </annotation>
+      </element>
+      <element name="requireReason" type="string" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Причина обязательного условия</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="forbiddenType">
+    <sequence>
+      <element name="sysname" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Мнемоника действия с данными для запрета пользователем</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="InformPersonPermissions">
+    <annotation>
+      <documentation>Передача информации о согласиях</documentation>
+    </annotation>
+    <sequence>
+      <element name="personOid" type="xsd:integer" minOccurs="0">
+        <annotation>
+          <documentation>Идентификатор (OID) учётной записи гражданина в ЕСИА</documentation>
+        </annotation>
+      </element>
+      <element name="snils" type="string" minOccurs="0">
+        <annotation>
+          <documentation>СНИЛС гражданина</documentation>
+        </annotation>
+      </element>
+      <element name="FIO" type="tns:FioType" minOccurs="0">
+        <annotation>
+          <documentation>Данные о ФИО гражданина</documentation>
+        </annotation>
+      </element>
+      <element name="IdentificationNumber" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Сведения о ДУЛ</documentation>
+        </annotation>
+      </element>
+      <element name="IdentificationSeries" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Сведения о ДУЛ</documentation>
+        </annotation>
+      </element>
+      <element name="IdentificationType" type="tns:PassportType" minOccurs="0">
+        <annotation>
+          <documentation>Тип ДУЛ</documentation>
+        </annotation>
+      </element>
+      <element name="ownerDataOgrn" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>ОГРН организации передающей данные</documentation>
+        </annotation>
+      </element>
+      <element name="claimPermissionData" type="tns:claimPermissionDataType" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Выданное согласие</documentation>
+        </annotation>
+      </element>
+      <element name="revokePermissionData" type="tns:revokePermissionDataType" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Отозванное согласие</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <simpleType name="PassportType">
+    <annotation>
+      <documentation>1 - «Паспорт гражданина РФ», 2 - «ДУЛ иностранного гражданина», 3 - «Заграничный паспорт гражданина РФ»</documentation>
+    </annotation>
+    <restriction base="string">
+      <enumeration value="1"/>
+      <enumeration value="2"/>
+      <enumeration value="3"/>
+    </restriction>
+  </simpleType>
+  <complexType name="claimPermissionDataType">
+    <sequence>
+      <element name="externalPermissionId" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Идентификатор согласия на стороне организации передающей данные</documentation>
+        </annotation>
+      </element>
+      <element name="permissionSysname" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Мнемоника запрашиваемого типа согласия</documentation>
+        </annotation>
+      </element>
+      <element name="clientDataOgrn" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>ОГРН организации получающей данные</documentation>
+        </annotation>
+      </element>
+      <element name="issueDate" type="dateTime" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Дата/время выдачи согласия</documentation>
+        </annotation>
+      </element>
+      <element name="expiryDate" type="dateTime" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Дата/время истечения срока действия согласия</documentation>
+        </annotation>
+      </element>
+      <element name="scope" type="string" minOccurs="1" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Перечень областей действий (scope) в рамках типа согласия</documentation>
+        </annotation>
+      </element>
+      <element name="action" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Действия с данными в рамках выданного согласия</documentation>
+        </annotation>
+      </element>
+      <element name="maskData" type="tns:maskDataType" minOccurs="1" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Перечень информации о финансовых продуктах пользователя</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="maskDataType">
+    <sequence>
+      <element name="dataName" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Наименование финансового продукта</documentation>
+        </annotation>
+      </element>
+      <element name="maskNumber" type="string" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Номер финансового продукта в маскированном виде</documentation>
+        </annotation>
+      </element>
+      <element name="description" type="string" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Описание финансового продукта</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="revokePermissionDataType">
+    <sequence>
+      <element name="permissionId" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Идентификатор согласия в реестре согласий</documentation>
+        </annotation>
+      </element>
+      <element name="externalPermissionId" type="string" minOccurs="1" maxOccurs="1">
+        <annotation>
+          <documentation>Идентификатор согласия на стороне организации передающей данные</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <simpleType name="RepYear">
+    <annotation>
+      <documentation>Отчетный год</documentation>
+    </annotation>
+    <restriction base="gYear"/>
+  </simpleType>
+  <simpleType name="SignType">
+    <annotation>
+      <documentation>Тип для признака</documentation>
+    </annotation>
+    <restriction base="boolean"/>
+  </simpleType>
+  <simpleType name="UID_FNS">
+    <restriction base="string">
+      <pattern value="[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}"/>
+    </restriction>
+  </simpleType>
+</schema>
